@@ -1,0 +1,268 @@
+name: Criar APK Lotus
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/apk.yml']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Montar o APK
+        run: |
+          set -e
+          mkdir -p build-app/app/src/main/java/app/lotus/tradutor build-app/app/src/main/assets build-app/app/src/main/res/drawable-nodpi
+          cp index.html build-app/app/src/main/assets/
+          if [ -f icon-512.png ]; then cp icon-512.png build-app/app/src/main/res/drawable-nodpi/icone.png; else cp icons/icon-512.png build-app/app/src/main/res/drawable-nodpi/icone.png; fi
+          cd build-app
+          base64 -d > k.p12 <<'FIM'
+          MIIJ8gIBAzCCCZwGCSqGSIb3DQEHAaCCCY0EggmJMIIJhTCCBawGCSqGSIb3DQEHAaCCBZ0EggWZ
+          MIIFlTCCBZEGCyqGSIb3DQEMCgECoIIFQDCCBTwwZgYJKoZIhvcNAQUNMFkwOAYJKoZIhvcNAQUM
+          MCsEFHBDvN/KNkcN0KRBZIez3eITyE+AAgInEAIBIDAMBggqhkiG9w0CCQUAMB0GCWCGSAFlAwQB
+          KgQQvP+ZAiZB1n+kOmOs3UhAVASCBND9cC/rFum5urFsX8mdGNcDLCMoog74bSHoNwBpdY39OAdK
+          7wqMhJDZIGLA5SzjMwJDek9dVR9W5UFXtQgSWK9S0uRhDHrUYSTSwRGApcp7ZFXsM7E4g0cgP5Ke
+          08unHIdoBDFzwqlhmtxGpo98DHNaix/YVq9SZ/Kd1w3AiIjS/x45dmxubYDDTHlvLattsLQk/4pY
+          geU1M8b8jKzI+CAZof4FHvYYkj9PDoD2sdIaBD8HPDmymCLDcUzWob3h/X+QRdlIsCQ5V5mjk+AP
+          fN1k9Nc34gIpKaPzjcikTRNiWPEQi+RzgIF7djcECIMfYnX0/4u2lsSSe+gsy7+8JYXeqxFQjljp
+          qEn6d1GUEdnPuJalnr7l8xme4J8W1kniY8iBcmYAnIwfL4saZR/mc5f7v/E4cnh5dZI5aLM9OHnh
+          J0QM20RUpSsZtoNH6cIC4ucxG4XpmsOR62bzHWGA9wkNfiy9zXdGNzMmqtRpCbN9z0NCW1TY2Vjn
+          508veSdx8xvu5Kl0da+vUEA/j/NWQuDiMoUW0xNh2rfjjF5p8dPDEKmP4/XiP9O540MiN3y55Kgy
+          dgqdnSY03rV7oFxzORPA/MG3y5Kj3fDmypMUrw1PWSL481mmeSW0o1kCsIP49OZLYNkufaZZwkW7
+          RATxqEre6KvxUt3PoBABs/mRNY+5ilchvxuapPVe86BVem08mSWGHA0bTu53BESFYHAnV/0527wh
+          W+p7FgYYPoD/YeP2Zk5BcX19U2/ewy0o14z4I0IX/4q8z1BPDm6VP7AwLPeZekf2C9lOamnuOkVH
+          uYfWW/Kt8R8zr7Hmbw8d7M3MB5ccifUtWZX5SbxS9GauxmzWdOE8SeHKvEVCabXWHdr0uaZLpLNZ
+          SYbQscPNIviCtIvzrx4AiO0TVGuLz+4ZY6McfBXCrLs+bdUrWcmwnfx3Vh3xNAS1Mfwt6ukiHIMa
+          Wkp+yJ1AagAUiTlhKmmmHOd5eRfHxMZC6bN+mV09P09sDHyUr7tUNyH7rQ84z5Ojn8QhBPNETNC2
+          hz599kmaoAWFGj2n9CYsk7eYBgUUb/M4i5y6H2ylWoKDzIWqtbgO9vOHqvV11lf886mpjny9G7Zn
+          R8P9bAWBn1f0AHAZay+hee7OdfzLzMEBfUX1OJPj8SHPzE1dP3s//5YOte06ZPi/UFn+7Vf8Rukp
+          Bvh+5/ZfqEska3PKBo4/Ic0uVsoVBkzoFu3xc6tpHUh6EqJxV49xtiIxfGtkc5g/RaPNIGh+5Psf
+          fl6BgADF3Dsfn/+bvyJmEPNyqFQlyFtkBWJTsIAXCFXRBek0WNko6WnxKaJz8FM1mHkEN6YgM3FJ
+          mNmBxToPyHVq6FkC/JOq268NJ02ETa2sl7hkXha6sOhuRFLzGkpqtwrhc0YaFh3dASyTiTxEPeW1
+          3CyXgniVnEvV6xwPkG1Y2zcWJntmwGWBcY7nY2Qopeld6a8CcM82qbQENNfAxNyHajrQ95wCf2Wi
+          IjEGsudgP43jLVnx3T8q77k8IwmNZHnM+gDL4YRJ14+kW0BWX7A3jfCMDSlOe4OESTmkY5/iEL4h
+          v7Fmh2kmzC0o9nil4attesm5hQdEehsJGlsnK7LA+yHXjQubS7x8zBFB7Wy7MCDzm6/UKUtrAKs5
+          kTE+MBkGCSqGSIb3DQEJFDEMHgoAbABvAHQAdQBzMCEGCSqGSIb3DQEJFTEUBBJUaW1lIDE3OTcx
+          NzgxNzQzNDgwggPRBgkqhkiG9w0BBwagggPCMIIDvgIBADCCA7cGCSqGSIb3DQEHATBmBgkqhkiG
+          9w0BBQ0wWTA4BgkqhkiG9w0BBQwwKwQU3vL8B8oq6KJHmu6GieeTfiONIhMCAicQAgEgMAwGCCqG
+          SIb3DQIJBQAwHQYJYIZIAWUDBAEqBBANDh59tCC15oXP2SB3PW0BgIIDQH0NrZXKY2g9UVO4qPcg
+          5Cjt5rwaPdBYFe08Gfmz/zYmmlwfQrPz7oI7p9gyJa+9yCjeCQZbNZvAy6kaYD0m4fqHuYleYoa0
+          THyvo6rB18Fi1623GJIFFiBn8VbIuMfFP/BeRMOsF41AmASd68j46zDZGEiD+Tq9sM8kjVFl8wAI
+          S7JbnQrWrv3/+rXuRe681QRg5Y4tUA0rgbgNSD4YBmK1eO8g9P2UzZjnmhOb3Dqm+UQoZZ5yiVMj
+          NX+4XyZk2C2CXM21XAr8/x/GwMHKQPg99L2kUo9NW/G8J352CcPYrpjSDVeMkpz9vDUh6TOEwqZM
+          k4nYRa4N7ai4uWvIS85ugDfRp+r/iZs5O+dMeLVJmShDBf9fgKC3gOqD5VJjeo/LUuGFS9YqfND8
+          v9Zae5I1K/wQvk0o3jQAHlTADm/EZsFqZFt03rURNu98GPbkJU7XZuSrwunCTp6POXpmejZYxWvC
+          q8IxGgjlMMlMXDQkhs1ni6mQjorcy0zxP/+KWhdrHJXmLHFvAk9b5bS/KE16ZgfX35Y7hyl1zo73
+          NcFAMUoI157Ut6Sa9/j6Ev5i/fPwBjSGVz6nmq3XiKj9LwBFq4Rv9m79exv9ZrSrbXSctavxJZYG
+          P5WJ8Zu2Yn3iulfFIlRlVmxNLVSFaj571+tQ1S34KUcjkf9S72srnpOQ9OvTjL23O1556PtOMVYy
+          WhJHVILIJO/zztQtRz7AHALcEvHqxumLriYOGARboO27TJ7+RtRq59sacVY+YVO0JjBmWJXLkmja
+          7VPsclX00kSR92U1ldGue9LXUYGrgXphCnMBcdTP4fClJqdcbyROdjk8SWm+Fyyi0+ksO6seU4qg
+          kPBdDqiW5xWl5s7BTKtMuFwu0B6EkdWlWYEZC8+9hKPxDoojgQB2s0gaU0NfNZRkxIMYheHNmhCu
+          rqXUFjHj2/FZgRIqlVsVJ7ZVtegaW6rTmaRKiOuXcI8r3gdiwEQ7jpBo/6cJoA18gjxDt2Q4eIXo
+          Jq7lijjHfqfKYOkN1NFOFkTkjkcaz+yV/+MGq5l9bxyFcSUy4fuxFge1MKL3QAYM4lkrn9EsM6SW
+          XwPujf3KOS6ixe8rTkX5qYsKLqQwTTAxMA0GCWCGSAFlAwQCAQUABCBwMDRLTQOkCraCNhN9wgC4
+          8PJqrPbhaRW7uC4f+o9J3QQUdFobSC/kuX6ZsII/ey5pS4Z70X4CAicQ
+          FIM
+          cat > settings.gradle <<'FIM'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "lotus"
+          include ":app"
+          FIM
+          cat > gradle.properties <<'FIM'
+          android.useAndroidX=true
+          org.gradle.jvmargs=-Xmx2g
+          FIM
+          cat > app/build.gradle <<'FIM'
+          plugins { id "com.android.application" version "8.7.3" }
+          android {
+            namespace "app.lotus.tradutor"
+            compileSdk 35
+            defaultConfig { applicationId "app.lotus.tradutor"; minSdk 29; targetSdk 34
+              versionCode Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER") ?: "1"); versionName "1.0" }
+            signingConfigs { lotus { storeFile rootProject.file("k.p12"); storeType "PKCS12"; storePassword "lotus123"; keyAlias "lotus"; keyPassword "lotus123" } }
+            buildTypes { debug { signingConfig signingConfigs.lotus } }
+          }
+          dependencies { implementation "androidx.webkit:webkit:1.12.1" }
+          FIM
+          cat > app/src/main/AndroidManifest.xml <<'FIM'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <uses-permission android:name="android.permission.WAKE_LOCK"/>
+            <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+            <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+            <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+            <application android:label="Lotus" android:icon="@drawable/icone" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+              <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+                  android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density">
+                <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+              </activity>
+              <service android:name=".Trabalho" android:exported="false" android:foregroundServiceType="specialUse">
+                <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="traducao de livro iniciada pelo usuario"/>
+              </service>
+            </application>
+          </manifest>
+          FIM
+          cat > app/src/main/java/app/lotus/tradutor/Trabalho.java <<'FIM'
+          package app.lotus.tradutor;
+          import android.app.*;
+          import android.content.*;
+          import android.content.pm.ServiceInfo;
+          import android.os.*;
+
+          public class Trabalho extends Service {
+            private PowerManager.WakeLock lock;
+            @Override public IBinder onBind(Intent i) { return null; }
+            @Override public int onStartCommand(Intent i, int flags, int id) {
+              getSystemService(NotificationManager.class).createNotificationChannel(
+                  new NotificationChannel("t", "Tradução", NotificationManager.IMPORTANCE_LOW));
+              PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
+              Notification n = new Notification.Builder(this, "t").setSmallIcon(android.R.drawable.stat_notify_sync)
+                  .setContentTitle("Lotus está traduzindo").setContentText("Toque para abrir").setContentIntent(open).setOngoing(true).build();
+              if (Build.VERSION.SDK_INT >= 34) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+              else startForeground(1, n);
+              if (lock == null) {
+                lock = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "lotus:traducao");
+                lock.acquire(12 * 60 * 60 * 1000L);
+              }
+              return START_NOT_STICKY;
+            }
+            @Override public void onDestroy() {
+              if (lock != null && lock.isHeld()) lock.release();
+              super.onDestroy();
+            }
+          }
+          FIM
+          cat > app/src/main/java/app/lotus/tradutor/MainActivity.java <<'FIM'
+          package app.lotus.tradutor;
+          import android.app.Activity;
+          import android.content.*;
+          import android.net.Uri;
+          import android.os.*;
+          import android.provider.MediaStore;
+          import android.util.Base64;
+          import android.view.View;
+          import android.webkit.*;
+          import android.widget.Toast;
+          import androidx.webkit.WebViewAssetLoader;
+          import java.io.OutputStream;
+
+          public class MainActivity extends Activity {
+            private WebView web;
+            private ValueCallback<Uri[]> chooser;
+            private OutputStream out;
+
+            private static final String HOOK = "(function(){\n"
+                  + "if(window.__lotus)return;window.__lotus=1;\n"
+                  + "var h=holdBg,r=releaseBg;\n"
+                  + "holdBg=function(){LotusNative.start();return h.apply(this,arguments)};\n"
+                  + "releaseBg=function(){LotusNative.stop();return r.apply(this,arguments)};\n"
+                  + "if(job)LotusNative.start();\n"
+                  + "deliver=async function(blob,name){\n"
+                  + "  var u=await new Promise(function(ok){var f=new FileReader();f.onload=function(){ok(String(f.result).split(',')[1]||'')};f.readAsDataURL(blob)});\n"
+                  + "  LotusNative.saveBegin(name);\n"
+                  + "  for(var i=0;i<u.length;i+=262144)LotusNative.saveChunk(u.substr(i,262144));\n"
+                  + "  LotusNative.saveEnd();\n"
+                  + "};\n"
+                  + "})();\n";
+
+            @Override protected void onCreate(Bundle saved) {
+              super.onCreate(saved);
+              /* a página continua "visível" para o Android não colocá-la para dormir */
+              web = new WebView(this) {
+                @Override protected void onWindowVisibilityChanged(int v) { super.onWindowVisibilityChanged(View.VISIBLE); }
+              };
+              setContentView(web);
+              web.getSettings().setJavaScriptEnabled(true);
+              web.getSettings().setDomStorageEnabled(true);
+              web.getSettings().setDatabaseEnabled(true);
+              web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
+              final WebViewAssetLoader assets = new WebViewAssetLoader.Builder()
+                  .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
+              web.setWebViewClient(new WebViewClient() {
+                @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return assets.shouldInterceptRequest(r.getUrl()); }
+                @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                  if ("appassets.androidplatform.net".equals(r.getUrl().getHost())) return false;
+                  try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl())); } catch (Exception e) { }
+                  return true;
+                }
+                @Override public void onPageFinished(WebView v, String url) { v.evaluateJavascript(HOOK, null); }
+              });
+              web.setWebChromeClient(new WebChromeClient() {
+                @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                  if (chooser != null) chooser.onReceiveValue(null);
+                  chooser = cb;
+                  Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+                      .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
+                  startActivityForResult(i, 1);
+                  return true;
+                }
+              });
+              web.addJavascriptInterface(new Ponte(), "LotusNative");
+              if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 2);
+              web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+            }
+
+            @Override protected void onActivityResult(int req, int res, Intent data) {
+              if (req != 1 || chooser == null) return;
+              Uri[] uris = null;
+              if (res == RESULT_OK && data != null) {
+                ClipData c = data.getClipData();
+                if (c != null) { uris = new Uri[c.getItemCount()]; for (int i = 0; i < uris.length; i++) uris[i] = c.getItemAt(i).getUri(); }
+                else if (data.getData() != null) uris = new Uri[]{data.getData()};
+              }
+              chooser.onReceiveValue(uris);
+              chooser = null;
+            }
+
+            /* o botão voltar minimiza, sem fechar a tradução */
+            @Override public void onBackPressed() { if (web.canGoBack()) web.goBack(); else moveTaskToBack(true); }
+
+            @Override protected void onDestroy() {
+              stopService(new Intent(this, Trabalho.class));
+              web.destroy();
+              super.onDestroy();
+            }
+
+            private void say(final String text) { runOnUiThread(() -> Toast.makeText(this, text, Toast.LENGTH_LONG).show()); }
+
+            class Ponte {
+              @JavascriptInterface public void start() {
+                try { startForegroundService(new Intent(MainActivity.this, Trabalho.class)); }
+                catch (Exception e) { say("Não consegui ativar o segundo plano"); }
+              }
+              @JavascriptInterface public void stop() { stopService(new Intent(MainActivity.this, Trabalho.class)); }
+              @JavascriptInterface public void saveBegin(String name) {
+                try {
+                  ContentValues v = new ContentValues();
+                  v.put(MediaStore.Downloads.DISPLAY_NAME, name);
+                  v.put(MediaStore.Downloads.MIME_TYPE, name.endsWith(".epub") ? "application/epub+zip" : "application/octet-stream");
+                  out = getContentResolver().openOutputStream(getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v));
+                } catch (Exception e) { out = null; say("Erro ao salvar: " + e.getMessage()); }
+              }
+              @JavascriptInterface public void saveChunk(String b64) {
+                try { if (out != null) out.write(Base64.decode(b64, Base64.DEFAULT)); }
+                catch (Exception e) { out = null; say("Erro ao salvar: " + e.getMessage()); }
+              }
+              @JavascriptInterface public void saveEnd() {
+                try { if (out != null) { out.close(); say("Salvo na pasta Downloads"); } }
+                catch (Exception e) { say("Erro ao salvar: " + e.getMessage()); }
+                out = null;
+              }
+            }
+          }
+          FIM
+          gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../Lotus.apk
+      - name: Publicar para baixar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "lotus-${{ github.run_number }}" Lotus.apk --title "Lotus ${{ github.run_number }}" --notes "APK do Lotus" --target "${{ github.sha }}"
