@@ -118,7 +118,7 @@ summary{cursor:pointer;font-weight:600}.toc .wt{font-size:24px}
 dialog{border:0;border-radius:28px;padding:26px;width:min(460px,92vw);color:var(--ink);background:var(--paper);box-shadow:0 40px 90px #3f2a2766}dialog::backdrop{background:#3f2a2780;backdrop-filter:blur(4px)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--wine);color:#fff;padding:11px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;font-size:14px;box-shadow:0 18px 30px -12px #7a2e3acc}.toast.on{opacity:1;transform:translate(-50%,0)}
 .sban{background:#fdebc8;color:#7a5410;padding:12px 16px;font-size:14px}
-.wv{display:none}.wv2{position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none}
+
 @media(max-width:1180px){.cols{display:flex;flex-direction:column;gap:26px}.aside{display:contents}#cPlay{order:-1}#cStat{order:1}}
 @media(max-width:860px){
 .shell{display:block;padding:12px 12px 104px}
@@ -205,7 +205,7 @@ section.swap{animation:swap .4s ease both}
       <p class="meta" style="margin-top:14px">Idiomas fixos: inglês ou chinês → português do Brasil. Nenhum outro idioma é permitido na tradução.</p>
       <div class="row" style="align-items:flex-start">
         <div style="flex:1;min-width:180px"><label class="f" for="temp">Criatividade (0 a 1)</label><input id="temp" type="number" step="0.1" min="0" max="1" data-k="temp"></div>
-        <div style="flex:1;min-width:180px"><label class="f" for="chunk">Caracteres por envio</label><input id="chunk" type="number" step="500" min="800" max="8000" data-k="chunk"></div>
+        <div style="flex:1;min-width:180px"><label class="f" for="chunk">Caracteres por envio</label><input id="chunk" type="number" step="500" min="800" max="5000" data-k="chunk"></div>
       </div>
       <label class="f" for="think">Raciocínio interno do modelo</label>
       <select id="think" data-k="think"><option value="min">Mínimo (gasta menos tokens)</option><option value="default">Padrão do Gemini</option></select>
@@ -264,8 +264,8 @@ const IMG={"bunny": "data:image/webp;base64,UklGRkJOAABXRUJQVlA4IDZOAADw/ACdASpA
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const XH='http://www.w3.org/1999/xhtml',EPUB='http://www.idpf.org/2007/ops',XMLNS='http://www.w3.org/2000/xmlns/';
 const LANGS=[['pt-BR','português do Brasil']];
-const DEF={apiKey:'',model:'gemini-3.5-flash-lite',target:'pt-BR',source:'',temp:0.6,chunk:8000,think:'min',extra:'',theme:'day',fs:17,sort:'add'};
-let S={...DEF,...JSON.parse(localStorage.getItem('luna')||'{}'),target:'pt-BR',source:''};if(S.chunk===3000||S.chunk===6000)S.chunk=8000;if(!S.think)S.think='min';if(S.model==='gemini-2.5-flash')S.model='gemini-3.5-flash-lite';
+const DEF={apiKey:'',model:'gemini-3.5-flash-lite',target:'pt-BR',source:'',temp:0.6,chunk:5000,think:'min',extra:'',theme:'day',fs:17,sort:'add'};
+let S={...DEF,...JSON.parse(localStorage.getItem('luna')||'{}'),target:'pt-BR',source:''};if(S.chunk>5000)S.chunk=5000;if(!S.think)S.think='min';if(S.model==='gemini-2.5-flash')S.model='gemini-3.5-flash-lite';
 const tname=()=>(LANGS.find(l=>l[0]===S.target)||LANGS[0])[1];
 
 /* ---------- armazenamento ---------- */
@@ -308,6 +308,24 @@ const resolve=(base,href)=>decodeURIComponent(new URL(href,'http://x/'+base).pat
 const rel=(from,to)=>{const f=from.split('/').slice(0,-1),t=to.split('/');let i=0;while(i<f.length&&f[i]===t[i])i++;return '../'.repeat(f.length-i)+t.slice(i).join('/')};
 const BLOCK='p,h1,h2,h3,h4,h5,h6,li,dt,dd,blockquote,figcaption,td,th,div,caption,pre';
 function leafBlocks(doc){const body=doc.body||doc.getElementsByTagName('body')[0];if(!body)return[];const r=[...body.querySelectorAll(BLOCK)].filter(e=>!e.querySelector(BLOCK+',img,svg')&&e.textContent.trim());return r.length||!body.textContent.trim()?r:[body]}
+/* lê TODO o texto, inclusive o que divide espaço com imagens, <br> ou outros blocos */
+function segments(doc){
+  const body=doc.body||doc.getElementsByTagName('body')[0];if(!body)return[];
+  const STOP='br,img,svg,hr,ul,ol,table,tr,tbody,section,article,aside,header,footer,nav,'+BLOCK,out=[];
+  const walk=el=>{
+    if(el!==body&&!el.querySelector(STOP)){if(el.textContent.trim())out.push(el);return}
+    let run=[];
+    const flush=()=>{if(run.some(n=>n.nodeType!==8&&n.textContent.trim())){const w=doc.createElementNS(el.namespaceURI,'span');el.insertBefore(w,run[0]);run.forEach(n=>w.appendChild(n));out.push(w)}run=[]};
+    for(const n of [...el.childNodes]){
+      if(n.nodeType!==1){run.push(n);continue}
+      if(/^(script|style)$/i.test(n.localName))flush();
+      else if(n.matches(STOP)||n.querySelector(STOP)){flush();if(!/^(br|img|svg|hr)$/i.test(n.localName))walk(n)}
+      else run.push(n);
+    }
+    flush();
+  };
+  walk(body);return out;
+}
 const clean=e=>e.textContent.replace(/\s+/g,' ').trim();
 
 /* ---------- tela sempre acesa ---------- */
@@ -374,9 +392,9 @@ async function importEpub(file,onp,partial){
     const it=map[ref.getAttribute('idref')];if(!it)continue;
     if(!/x?html/.test(it.getAttribute('media-type')||'')||(it.getAttribute('properties')||'').split(/\s+/).includes('nav'))continue;
     const path=resolve(opfPath,it.getAttribute('href')),f=zip.file(path);if(!f)continue;
-    const lb=leafBlocks(parseDoc(await f.async('string'))),src=lb.map(clean);
+    const lb=segments(parseDoc(await f.async('string'))),src=lb.map(clean);
     if(!src.some(t=>/\p{L}/u.test(t)))continue;
-    const h=lb[0],head=!!h&&(/^h[1-6]$/i.test(h.localName)||/chapter|capitulo|title|heading/i.test(h.getAttribute('class')||'')||/^(chapter|cap[ií]tulo|第|prologue|epilogue|volume|part)/i.test(src[0])||(src[0].length<60&&!/[.!?。！？”"’']$/.test(src[0])));
+    const h=lb[0]&&(lb[0].closest('h1,h2,h3,h4,h5,h6')||lb[0]),head=!!h&&(/^h[1-6]$/i.test(h.localName)||/chapter|capitulo|title|heading/i.test(h.getAttribute('class')||'')||/^(chapter|cap[ií]tulo|第|prologue|epilogue|volume|part)/i.test(src[0])||(src[0].length<60&&!/[.!?。！？”"’']$/.test(src[0])));
     chapters.push({path,src,tgt:[],reviewed:false,head});
   }
   if(partial)chapters.forEach(c=>{c.tgt=c.src.slice(0,doneCount(c.src))});
@@ -384,7 +402,7 @@ async function importEpub(file,onp,partial){
   let cover=null;const ci=findCover(opf);
   if(ci){const f=zip.file(resolve(opfPath,ci.getAttribute('href')));if(f)cover=await blobThumb(await f.async('blob'))}
   const g=n=>byLocal(opf,n)[0]?.textContent.trim()||'';
-  const b={id:'b'+Date.now()+Math.random().toString(36).slice(2,6),title:g('title')||file.name.replace(/\.epub$/i,''),author:g('creator'),cover,opfPath,chapters,glossary:'',created:Date.now()};
+  const b={id:'b'+Date.now()+Math.random().toString(36).slice(2,6),title:g('title')||file.name.replace(/\.epub$/i,''),author:g('creator'),cover,opfPath,chapters,glossary:'',seg:2,created:Date.now()};
   await kvSet('zip:'+b.id,buf);await dbPut(b);books.push(b);return b;
 }
 
@@ -405,7 +423,7 @@ REGRAS, por prioridade:
 10. VOZ DO AUTOR E DOS PERSONAGENS: reproduza o estilo do autor (ritmo, extensão das frases, formalidade, humor, lirismo, ironia, figuras de linguagem e imagens poéticas) e o jeito de falar de cada personagem (culto, rude, infantil, arrogante, cortesão, sarcástico), sempre consistente. Cartas, poemas, versos e inscrições mantêm a forma (linhas, paralelismo, rima quando possível) em português do Brasil. Expressões idiomáticas e chengyus: equivalente brasileiro natural de mesmo sentido, ou paráfrase curta preservando a imagem quando ela importa. Onomatopeias e interjeições: equivalentes brasileiros (ah, hum, ei, tsc), nunca no idioma original.
 11. CONSISTÊNCIA: mesmo termo para o mesmo conceito (técnicas, níveis de cultivo, títulos, parentesco, lugares) em todo o livro; siga o glossário, o contexto do livro e o contexto anterior; sem glossário, escolha uma forma natural e mantenha-a.
 12. AUTO-VERIFICAÇÃO antes de responder, item por item: (a) nenhum caractere ou palavra de outro idioma; (b) nada de português de Portugal; (c) nada omitido, resumido, inventado ou alterado em comparação com o original; (d) nomes, números, aspas e pontuação preservados; (e) leitura fluida, como um romance brasileiro bem editado, fiel à época e ao autor; (f) mesma quantidade de itens. Corrija tudo antes de devolver.
-SAÍDA: array JSON de strings com EXATAMENTE o mesmo número de itens da entrada, na mesma ordem (item i = tradução do item i). Nunca una nem divida itens.${glossBlock(b)}${extraBlock()}`}
+SAÍDA: a entrada é um array de objetos {i, t}. Devolva um array JSON de objetos {i, t}, um para CADA item, com o mesmo i e, em t, a tradução integral daquele item. Nunca una, divida nem pule itens.${glossBlock(b)}${extraBlock()}`}
 function sysReview(b){return `Você é revisor literário rigoroso. Cada item é {o, t}: o = original, t = tradução para ${tname()}. Corrija SÓ problemas reais em t:
 - omissões, trechos resumidos e frases do original ausentes (reinsira, traduzindo fielmente); acréscimos ou invenções (remova); erros de sentido;
 - qualquer trecho, palavra ou caractere em inglês, chinês, japonês, coreano, espanhol, russo ou outro idioma que não seja português do Brasil (traduza), e português de Portugal (vocabulário, ortografia, 'estar a + infinitivo', ênclise, 'tu' com conjugação lusitana): converta para o português do Brasil;
@@ -451,23 +469,42 @@ const polish=(s,t)=>matchQuotes(s,dashToQuotes(s,heads(String(t))));
 /* ---------- Gemini ---------- */
 const SAFE=['HARM_CATEGORY_HARASSMENT','HARM_CATEGORY_HATE_SPEECH','HARM_CATEGORY_SEXUALLY_EXPLICIT','HARM_CATEGORY_DANGEROUS_CONTENT','HARM_CATEGORY_CIVIC_INTEGRITY'].map(category=>({category,threshold:'BLOCK_NONE'}));
 async function nap(s){for(let i=0;i<s;i++){if(job&&job.stop)throw new Stop();await sleep(1000)}}
-let modelOv=null,par=3;
+let modelOv=null,gap=4500,nextAt=0;
+/* um pedido por vez, com intervalo que se adapta ao limite da chave */
+async function slot(){
+  for(;;){
+    if(job&&job.stop)throw new Stop();
+    const w=nextAt-Date.now();if(w<=0)break;
+    if(w>6000)wnote('respeitando o limite do Gemini: '+Math.ceil(w/1000)+'s');
+    await sleep(Math.min(w,1000));
+  }
+  nextAt=Date.now()+gap;
+}
+async function quota(r){
+  let e={};try{e=(await r.json()).error||{}}catch(x){}
+  const d=e.details||[],v=d.flatMap(x=>x.violations||[]),msg=String(e.message||'');
+  const info=d.find(x=>x.retryDelay),ids=v.map(x=>x.quotaId||'').join(' ');
+  return{msg:msg.slice(0,200),wait:info?parseFloat(info.retryDelay):0,
+    daily:/PerDay|per day|daily/i.test(ids+' '+msg),
+    zero:v.some(x=>String(x.quotaValue)==='0')||/limit:\s*0(?![\d.])/.test(msg)};
+}
 const wnote=m=>{if(job){job.label=(job.label||'').replace(/ · ⏳.*$/,'')+' · ⏳ '+m;try{rr()}catch(e){}}};
-async function gemini(system,user){
+async function gemini(system,user,schema){
   const M=modelOv||S.model,url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(M)}:generateContent`;
   const body={systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:user}]}],safetySettings:SAFE,
-    generationConfig:{temperature:+S.temp,responseMimeType:'application/json',responseSchema:{type:'ARRAY',items:{type:'STRING'}}}};
+    generationConfig:{temperature:+S.temp,responseMimeType:'application/json',responseSchema:schema||{type:'ARRAY',items:{type:'STRING'}}}};
   if(/gemini-3/.test(M)){delete body.generationConfig.temperature;if(S.think!=='default')body.generationConfig.thinkingConfig={thinkingLevel:/pro/.test(M)?'LOW':'MINIMAL'}}
   else if(S.think!=='default'&&/2\.5/.test(M))body.generationConfig.thinkingConfig={thinkingBudget:/pro/.test(M)?128:0};
-  let wait=5,why='';
+  let wait=5,why='',hits=0;
   for(let a=0;a<5;a++){
-    if(job&&job.stop)throw new Stop();
+    await slot();
     const ac=new AbortController(),to=setTimeout(()=>ac.abort(),90000),t0=Date.now(),tick=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);if(s>=10)wnote('esperando o Gemini há '+s+'s (tentativa '+(a+1)+'/5)');if(job&&job.stop)ac.abort()},5000);
     try{
       let r;
       try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.apiKey},body:JSON.stringify(body),signal:ac.signal})}
-      catch(e){why=e.name==='AbortError'?'o Gemini não respondeu em 90s':'falha de conexão com o Gemini ('+e.message+')';if(document.hidden){a--;log('Pausa do Android: continuo quando o app voltar');await nap(10);continue}const m=why+', nova tentativa em '+wait+'s';log(m);wnote(m);await nap(wait);wait=Math.min(wait*2,60);continue}
+      catch(e){if(job&&job.stop)throw new Stop();why=e.name==='AbortError'?'o Gemini não respondeu em 90s':'falha de conexão com o Gemini ('+e.message+')';if(document.hidden){a--;log('Pausa do Android: continuo quando o app voltar');await nap(10);continue}const m=why+', nova tentativa em '+wait+'s';log(m);wnote(m);await nap(wait);wait=Math.min(wait*2,60);continue}
       if(r.ok){
+        gap=Math.max(4500,Math.round(gap*.9));hits=0;
         const j=await r.json(),c=j.candidates&&j.candidates[0],um=j.usageMetadata||{};usage.calls++;usage.in+=um.promptTokenCount||0;usage.out+=um.candidatesTokenCount||0;usage.th+=um.thoughtsTokenCount||0;
         if(!c){const pf=j.promptFeedback||{};throw new Error('Bloqueado pela API: '+(pf.blockReason||'sem resposta')+(pf.blockReasonMessage?' ('+pf.blockReasonMessage+')':''))}
         const txt=((c.content&&c.content.parts)||[]).map(p=>p.text||'').join('');
@@ -475,8 +512,15 @@ async function gemini(system,user){
         if(!txt){const bl=(c.safetyRatings||[]).filter(x=>x.blocked).map(x=>x.category.replace('HARM_CATEGORY_','')).join(',');throw new Error('Resposta vazia ('+(c.finishReason||'?')+(bl?': '+bl:'')+')')}
         try{return JSON.parse(txt)}catch(e){throw new Error('JSON inválido')}
       }
-      if(r.status===429){par=1;const tx=await r.clone().text();if(/PerDay|per day|daily/i.test(tx)){const e=new Error('Cota diária da API esgotada. Continue amanhã ou troque de modelo/chave.');e.fatal=true;throw e}}
-      if([429,500,502,503,504].includes(r.status)){why='erro '+r.status;try{why+=': '+(await r.json()).error.message.slice(0,200)}catch(e){}const m=`API ocupada (${r.status}), nova tentativa em ${wait}s (${a+1}/5)`;log(why);log(m);wnote(m);await nap(wait);wait=Math.min(wait*2,60);continue}
+      if(r.status===429){
+        const q=await quota(r),stop=m=>{const e=new Error(m);e.fatal=true;throw e};
+        if(q.zero)stop('Sua chave não tem cota para o modelo '+M+'. Troque o modelo em Configurações. ('+q.msg+')');
+        if(q.daily)stop('Cota diária da API esgotada para '+M+'. Continue amanhã ou troque de modelo.');
+        if(++hits>8)stop('O Gemini recusou 8 vezes seguidas por limite de uso. Espere alguns minutos. ('+q.msg+')');
+        const s=Math.min(120,Math.ceil(q.wait||15*hits)+1);gap=Math.min(30000,Math.round(gap*1.5));nextAt=Date.now()+s*1000;
+        log('Limite do Gemini (429): aguardando '+s+'s');a--;continue;
+      }
+      if([500,502,503,504].includes(r.status)){why='erro '+r.status;try{why+=': '+(await r.json()).error.message.slice(0,200)}catch(e){}const m=`API ocupada (${r.status}), nova tentativa em ${wait}s (${a+1}/5)`;log(why);log(m);wnote(m);await nap(wait);wait=Math.min(wait*2,60);continue}
       let m=r.status;try{m=(await r.json()).error.message}catch(e){}
       if(r.status===400&&/think/i.test(String(m))&&body.generationConfig.thinkingConfig){const tc=body.generationConfig.thinkingConfig;if(tc.thinkingLevel==='MINIMAL')tc.thinkingLevel='LOW';else delete body.generationConfig.thinkingConfig;continue}
       const e=new Error('API '+r.status+': '+m);e.fatal=true;throw e;
@@ -523,38 +567,61 @@ async function fixLeft(b,t){
     let k=0;return t.replace(CJKRUN,m=>{const r=out[k++];return typeof r==='string'&&r.trim()&&!CJKR.test(r)?r.trim():m});
   }catch(e){if(e instanceof Stop||e.fatal)throw e;return t}
 }
-async function keepSoft(b,paras,out,st=job){
-  const res=[];
-  for(let i=0;i<out.length;i++){
-    let t=out[i];
-    if(typeof t==='string'&&CJKR.test(t))t=await fixLeft(b,t);
-    if(typeof t==='string'&&badTgt(paras[i],t))st.fl.push(paras[i]);
-    res.push(polish(paras[i],typeof t==='string'?t:paras[i]));
-  }
-  return res;
+const TRS={type:'ARRAY',items:{type:'OBJECT',properties:{i:{type:'INTEGER'},t:{type:'STRING'}},required:['i','t']}};
+async function askTr(b,paras,ctx,st,hint){
+  const u='LIVRO: '+b.title+(b.author?' ('+b.author+')':'')+(st&&st.chap?' · CAPÍTULO: '+st.chap:'')+'\n\n'+(ctx.length?'CONTEXTO ANTERIOR (já traduzido; NÃO traduza):\n'+ctx.join('\n\n')+'\n\n':'')+(st&&st.ahead&&st.ahead.length?'SEGUE NO ORIGINAL (só contexto; NÃO traduza):\n'+st.ahead.join('\n')+'\n\n':'')+(hint?'ATENÇÃO: '+hint+'\n\n':'')+`TEXTO A TRADUZIR (${paras.length} itens):\n`+JSON.stringify(paras.map((t,i)=>({i,t})));
+  const out=await gemini(sysTranslate(b),u,TRS);
+  if(!Array.isArray(out))throw new Error('resposta fora do formato');
+  const r=Array(paras.length).fill(null);
+  for(const o of out)if(o&&r[o.i]===null&&typeof o.t==='string'&&o.t.trim())r[o.i]=o.t;
+  return r;
 }
-async function trChunk(b,paras,ctx,depth=0,hint='',atom=false,st=job){
-  try{
-    const u='LIVRO: '+b.title+(b.author?' ('+b.author+')':'')+(st&&st.chap?' · CAPÍTULO: '+st.chap:'')+'\n\n'+(ctx.length?'CONTEXTO ANTERIOR (já traduzido; NÃO traduza):\n'+ctx.join('\n\n')+'\n\n':'')+(st&&st.ahead&&st.ahead.length?'SEGUE NO ORIGINAL (só contexto; NÃO traduza):\n'+st.ahead.join('\n')+'\n\n':'')+(hint?'ATENÇÃO: '+hint+'\n\n':'')+`TEXTO A TRADUZIR (${paras.length} itens):\n`+JSON.stringify(paras);
-    const out=await gemini(sysTranslate(b),u);checkArr(out,paras,true,st);
-    return out.map((t,i)=>polish(paras[i],t));
-  }catch(e){
-    if(e instanceof Stop||e.fatal)throw e;
-    if(e.soft){const bd=e.out.map((t,i)=>typeof t==='string'?badTgt(paras[i],t):null).filter(r=>r&&!/^possível/.test(r));if(bd.length&&bd.every(r=>/chinês/.test(r))){log('Corrigindo trechos em chinês restantes');return keepSoft(b,paras,e.out,st)}}
-    if(e.soft){if(depth<1){usage.retry++;log('Refazendo trecho: '+e.message);return trChunk(b,paras,ctx,depth+1,'a tentativa anterior falhou ('+e.message+'). Traduza TUDO para português do Brasil e escreva todas as palavras por extenso, sem censura. Traduza cada frase integralmente: não resuma, não omita e não acrescente nada que não esteja no original.',atom,st)}log('Mantido após nova tentativa: '+e.message);return keepSoft(b,paras,e.out,st)}
-    if(paras.length>1){usage.retry++;const m=paras.length>>1,a=await trChunk(b,paras.slice(0,m),ctx,0,'',atom,st),c=await trChunk(b,paras.slice(m),[...ctx,...a].slice(-2),0,'',atom,st);return[...a,...c]}
-    if(depth<2){log('Nova tentativa: '+e.message);return trChunk(b,paras,ctx,depth+1,e.soft?'a tentativa anterior falhou ('+e.message+'). Traduza TUDO para português do Brasil e escreva todas as palavras por extenso, sem censura.':'',atom,st)}
-    if(e.soft){log('Mantido após 3 tentativas: '+e.message);return keepSoft(b,paras,e.out,st)}
-    if(!atom){const parts=(paras[0].match(SENTRE)||[]).map(s=>s.trim()).filter(Boolean);
-      if(parts.length>1){const n0=st.fl.length;const o=await trChunk(b,parts,ctx,0,'',true,st);if(st.fl.length>n0)st.fl.push(paras[0]);return[o.join(' ')]}}
-    log('Trecho não traduzido ('+e.message+'); segue o original');st.fl.push(paras[0]);return[paras[0]];
+/* refaz só os parágrafos com problema, sem gastar pedidos com os que já estão certos */
+async function trChunk(b,paras,ctx,hint='',st=job){
+  const res=Array(paras.length).fill(null),best=res.slice(),score=(s,t)=>Math.min(t.length,s.length*1.3)-1000*cjkN(t);
+  let pend=paras.map((_,i)=>i),note=hint;
+  for(let round=0;round<3&&pend.length;round++){
+    let out;
+    try{out=await askTr(b,pend.map(i=>paras[i]),ctx,st,note)}
+    catch(e){
+      if(e instanceof Stop||e.fatal)throw e;
+      log('Refazendo trecho: '+e.message);usage.retry++;
+      if(pend.length>1){
+        const h=pend.length>>1;
+        for(const g of [pend.slice(0,h),pend.slice(h)]){const o=await trChunk(b,g.map(i=>paras[i]),ctx,hint,st);g.forEach((i,k)=>res[i]=o[k])}
+        pend=[];break;
+      }
+      const i=pend[0],parts=paras[i].length>600?(paras[i].match(SENTRE)||[]):[];
+      if(parts.length>1){
+        const groups=[''];for(const x of parts){if(groups[groups.length-1].length+x.length>paras[i].length/2)groups.push('');groups[groups.length-1]+=x}
+        const g=groups.map(x=>x.trim()).filter(Boolean);
+        if(g.length>1){res[i]=(await trChunk(b,g,ctx,hint,st)).join(' ');pend=[];break}
+      }
+      continue;
+    }
+    const why=new Set(),next=[];
+    pend.forEach((i,k)=>{
+      const t=out[k],r=t===null?'parágrafo faltando':badTgt(paras[i],t);
+      if(!r){res[i]=t;return}
+      why.add(r);next.push(i);
+      if(t!==null&&(best[i]===null||score(paras[i],t)>score(paras[i],best[i])))best[i]=t;
+    });
+    pend=next;
+    if(pend.length){note='a tentativa anterior falhou ('+[...why].join(', ')+'). Traduza cada item por inteiro, frase por frase, em português do Brasil, sem resumir, omitir, suavizar nem acrescentar.';if(round<2){usage.retry++;log('Refazendo '+pend.length+' parágrafo(s): '+[...why].join(', '))}}
   }
+  for(const i of pend){
+    let t=best[i];
+    if(t!==null&&CJKR.test(t))t=await fixLeft(b,t);
+    if(t===null||badTgt(paras[i],t))st.fl.push(paras[i]);
+    res[i]=t===null?paras[i]:t;
+  }
+  return res.map((t,i)=>polish(paras[i],t));
 }
 const cjkN=t=>(String(t).match(/[\u3040-\u30ff\u3400-\u9fff]/g)||[]).length;
 const failIdx=ch=>[...new Set([...(ch.fails||[]),...ch.tgt.reduce((a,t,k)=>{if(cjkN(t)&&cjkN(ch.src[k]))a.push(k);return a},[])])].sort((x,y)=>x-y);
 const ALT=['gemini-3.8-flash','gemini-3.6-flash'];
 async function retryFails(b,ch,i){
-  const f=failIdx(ch);ch.fails=[];job.label='Falhas do cap. '+(i+1);job.chap=chTitle(ch,i,b);
+  const f=failIdx(ch);ch.fails=f.slice();job.label='Falhas do cap. '+(i+1);job.chap=chTitle(ch,i,b);
   const H='as tentativas anteriores falharam. Traduza TUDO para português do Brasil, por extenso, sem censura, sem resumir e sem omitir nada.';
   for(const k of f){
     if(job.stop)throw new Stop();
@@ -565,14 +632,14 @@ async function retryFails(b,ch,i){
       if(alt){log('Cap. '+(i+1)+': tentando o modelo '+alt);modelOv=alt}
       try{
         job.fl=[];
-        const o=(await trChunk(b,[src],t?[]:ch.tgt.slice(Math.max(0,k-2),k),0,t?H:''))[0],r=badTgt(src,o);
+        const o=(await trChunk(b,[src],t?[]:ch.tgt.slice(Math.max(0,k-2),k),t?H:''))[0],r=badTgt(src,o);
         if(best===null||cjkN(o)<cjkN(best))best=o;
         if(!r||/^possível/.test(r)){ok=true;best=o}
       }catch(e){if(e instanceof Stop||!alt)throw e}
       finally{modelOv=null}
     }
     if(best!==null&&(ok||cjkN(best)<cjkN(ch.tgt[k])))ch.tgt[k]=best;
-    if(!ok)ch.fails.push(k);
+    ch.fails=ch.fails.filter(x=>x!==k);if(!ok)ch.fails.push(k);
     await dbPut(b);rr();
   }
   log(`Cap. ${i+1}: ${f.length-ch.fails.length} de ${f.length} recuperados`);
@@ -618,6 +685,7 @@ async function rvChunk(b,pairs){
 
 /* ---------- tarefas ---------- */
 const isDone=c=>c.tgt.length>=c.src.length;
+const chunkSize=()=>Math.min(5000,Math.max(800,+S.chunk||5000));
 const tot=b=>b.chapters.reduce((a,c)=>a+c.src.length,0),dn=b=>b.chapters.reduce((a,c)=>a+Math.min(c.tgt.length,c.src.length),0);
 const pctRev=b=>{const d=dn(b);return d?Math.floor(b.chapters.reduce((a,c)=>a+(c.reviewed?Math.min(c.tgt.length,c.src.length):Math.min(c.rv||0,c.src.length)),0)/d*100):0};
 const pct=b=>tot(b)?Math.floor(dn(b)/tot(b)*100):0;
@@ -627,13 +695,13 @@ async function trChapter(b,ch,i){
   while(ch.tgt.length<ch.src.length){
     if(job.stop)throw new Stop();
     const d=ch.tgt.length;let n=0,chars=0;job.label='Cap. '+(i+1)+' · '+d+'/'+ch.src.length;
-    const lim=/[\u3400-\u9fff]/.test(ch.src.slice(d,d+3).join(''))?Math.min(S.chunk,3500):S.chunk;
-    while(d+n<ch.src.length&&n<80&&(n===0||chars+ch.src[d+n].length<=lim)){chars+=ch.src[d+n].length;n++}
+    const lim=/[\u3400-\u9fff]/.test(ch.src.slice(d,d+3).join(''))?Math.min(chunkSize(),3500):chunkSize();
+    while(d+n<ch.src.length&&n<40&&(n===0||chars+ch.src[d+n].length<=lim)){chars+=ch.src[d+n].length;n++}
     const pr=(c,k0,k1)=>c.tgt.slice(k0,k1).map((x,y)=>'ORIGINAL: '+c.src[k0+y].slice(0,250)+'\nTRADUÇÃO: '+x.slice(0,300));
     let ctx=pr(ch,Math.max(0,d-3),d);
     if(ctx.length<3&&i>0&&isDone(b.chapters[i-1])){const P=b.chapters[i-1];ctx=[...pr(P,Math.max(0,P.tgt.length-(3-ctx.length)),P.tgt.length),...ctx]}
     const st={fl:[],chap:chTitle(ch,i,b),ahead:ch.src.slice(d+n,d+n+1).map(s=>s.slice(0,200))};
-    const out=await trChunk(b,ch.src.slice(d,d+n),ctx,0,'',false,st);
+    const out=await trChunk(b,ch.src.slice(d,d+n),ctx,'',st);
     out.forEach((_,k)=>{if(st.fl.includes(ch.src[d+k]))(ch.fails=ch.fails||[]).push(d+k)});
     ch.tgt.push(...out);job.last=out[out.length-1];await dbPut(b);rr();
   }
@@ -644,7 +712,7 @@ async function rvChapter(b,ch,i){
   while(d<ch.src.length){
     if(job.stop)throw new Stop();
     const pairs=[];let chars=0;
-    while(d+pairs.length<ch.src.length&&pairs.length<60&&(!pairs.length||chars<S.chunk*1.2)){const k=d+pairs.length;pairs.push({o:ch.src[k],t:ch.tgt[k]});chars+=ch.src[k].length+ch.tgt[k].length}
+    while(d+pairs.length<ch.src.length&&pairs.length<60&&(!pairs.length||chars<chunkSize()*1.2)){const k=d+pairs.length;pairs.push({o:ch.src[k],t:ch.tgt[k]});chars+=ch.src[k].length+ch.tgt[k].length}
     const out=await rvChunk(b,pairs);
     out.forEach((t,k)=>{if(t!==ch.tgt[d+k]){ch.tgt[d+k]=t;changed++}});
     d+=pairs.length;ch.rv=d;await dbPut(b);rr();
@@ -654,7 +722,7 @@ async function rvChapter(b,ch,i){
 async function startJob(b,mode,only){
   if(job){toast('Já existe uma tarefa em andamento');return}
   if(!S.apiKey.trim()){toast('Cole sua chave do Gemini em Configurações');go('set');return}
-  b.lastError='';job={id:b.id,mode,stop:false,label:'',fl:[],t0:Date.now(),d0:dn(b)};keepAwake();holdBg(mode,b);renderAll();log((mode==='translate'?'Tradução':mode==='retry'?'Nova tentativa':'Revisão')+' iniciada: '+b.title);
+  b.lastError='';if(only==null)b.lastMode=mode;job={id:b.id,mode,stop:false,label:'',fl:[],t0:Date.now(),d0:dn(b)};keepAwake();holdBg(mode,b);renderAll();log((mode==='translate'?'Tradução':mode==='retry'?'Nova tentativa':'Revisão')+' iniciada: '+b.title);
   try{
     if(mode!=='translate'&&only==null)await fixTitles(b);
     const idx=only!=null?[only]:b.chapters.map((_,i)=>i);
@@ -662,21 +730,15 @@ async function startJob(b,mode,only){
     else{
       /* falhas antigas vão uma de cada vez, porque trocam o modelo */
       if(mode==='review')for(const i of idx){if(job.stop)break;const ch=b.chapters[i],nf=isDone(ch)?failIdx(ch).length:0;if(nf){await retryFails(b,ch,i);if(failIdx(ch).length<nf)ch.reviewed=false}}
-      let next=0,err=null;par=3;
-      const worker=async w=>{
-        try{
-          while(next<idx.length&&!job.stop&&w<par){
-            const i=idx[next++],ch=b.chapters[i];
-            if(mode==='translate'){if(only==null&&isDone(ch))continue;if(only!=null){ch.tgt=[];ch.fails=[];ch.reviewed=false}await trChapter(b,ch,i)}
-            else if(isDone(ch)&&!(only==null&&ch.reviewed))await rvChapter(b,ch,i);
-          }
-        }catch(e){if(!(e instanceof Stop)){err=err||e;job.stop=true}}
-      };
-      await Promise.all([0,1,2].map(worker));
-      if(err){job.stop=false;throw err}
+      for(const i of idx){
+        if(job.stop)break;const ch=b.chapters[i];
+        if(mode==='translate'){if(only==null&&isDone(ch))continue;if(only!=null){ch.tgt=[];ch.fails=[];ch.reviewed=false}await trChapter(b,ch,i)}
+        else if(isDone(ch)&&!(only==null&&ch.reviewed))await rvChapter(b,ch,i);
+      }
     }
+    if(mode==='translate')for(const i of idx){if(job.stop)break;if(failIdx(b.chapters[i]).length)await retryFails(b,b.chapters[i],i)}
     if(!job.stop&&mode!=='review')await fixTitles(b);
-    if(!job.stop){toast('Pronto!');celebrate()}
+    if(!job.stop){const left=idx.reduce((a,i)=>a+failIdx(b.chapters[i]).length,0);toast(left?'Terminou, mas '+left+' trecho(s) ficaram com falha':'Pronto!');celebrate()}
   }catch(e){if(e instanceof Stop)log('Pausado');else{b.lastError=e.message;log('Erro: '+e.message);toast(e.message)}}
   releaseBg(b);job=null;await dbPut(b);renderAll();
 }
@@ -717,7 +779,7 @@ async function buildEpub(b,k){
     const c=b.chapters[i],parts=c.paths||[{path:c.path,n:c.src.length}];let off=0;
     for(const pt of parts){
       const f=zip.file(pt.path);if(!f){off+=pt.n;continue}
-      const doc=parseDoc(await f.async('string')),leaves=leafBlocks(doc),o0=off;
+      const doc=parseDoc(await f.async('string')),leaves=(b.seg===2?segments:leafBlocks)(doc),o0=off;
       if(k&&k.pages&&!doc.documentElement.hasAttribute('xmlns:epub'))doc.documentElement.setAttributeNS(XMLNS,'xmlns:epub',EPUB);
       leaves.forEach((el,j)=>{
         if(j>=pt.n)return;const g=o0+j,has=c.tgt[g]!=null;
@@ -1006,7 +1068,10 @@ function chBody(b,c,i){
     ${isDone(c)?`<button class="btn sm ghost" data-act="rvch" data-i="${i}" ${busy?'disabled':''}>Revisar capítulo</button>`:''}</div>${paras}${i<b.chapters.length-1?`<div class="tools" style="margin:6px 0 0"><button class="btn sm ghost" data-act="nextch" data-i="${i}">Próximo capítulo →</button></div>`:''}</div>`;
 }
 function renderBook(){
-  const b=cur();if(!b)return;const y=scrollY,run=job&&job.id===b.id,p=pct(b),pg=Math.ceil(finalChars(b)/1800);
+  const b=cur();if(!b)return;const box=$('#s-book'),same=box.dataset.id===b.id;
+  if(same&&job&&['gloss','bctx','chq'].includes(document.activeElement&&document.activeElement.id))return;
+  const opened=same&&!!box.querySelector('details[open]'),fq=same&&$('#chq')?$('#chq').value:'';box.dataset.id=b.id;
+  const y=scrollY,run=job&&job.id===b.id,p=pct(b),pg=Math.ceil(finalChars(b)/1800);
   $('#s-book').innerHTML=`<button class="btn ghost sm" data-act="back">← Voltar</button>
   <div class="panel" style="margin-top:16px">
     <div class="bhead"><div class="bshelf"><div class="bcover ${rib(p)}">${cvr(b)}</div></div>
@@ -1033,6 +1098,7 @@ function renderBook(){
     return `<div class="ch ${openCh.has(i)?'open':''}" data-ci="${i}"><button class="chh" data-act="ch" data-i="${i}" aria-expanded="${openCh.has(i)}"><span class="chn">${i+1}</span><span class="cht">${esc(chTitle(c,i))}</span><span class="chip ${st[1]}">${st[0]}</span>${c.fails&&c.fails.length?`<span class="chip">⚠ ${c.fails.length}</span>`:''}<span class="chev"></span></button>${openCh.has(i)?chBody(b,c,i):''}</div>`}).join('')}</div>
   <div class="row" style="margin-top:18px"><span class="sp"></span><button class="btn ghost sm" data-act="del">Excluir epub</button></div>`;
   const g=$('#gloss');if(g)g.oninput=()=>{b.glossary=g.value;dbPut(b)};const cx=$('#bctx');if(cx)cx.oninput=()=>{b.ctx=cx.value;dbPut(b)};const cq=$('#chq');if(cq)cq.oninput=()=>{const v=cq.value.trim().toLowerCase();$$('.ch').forEach(x=>x.classList.toggle('hide',!!v&&!x.querySelector('.cht').textContent.toLowerCase().includes(v)))};
+  if(opened)box.querySelector('details').open=true;if(fq&&cq){cq.value=fq;cq.oninput()}
   scrollTo(0,y);
 }
 function renderAll(){renderHome();renderRun();if(curId&&tab==='book')renderBook()}
@@ -1053,7 +1119,7 @@ document.addEventListener('click',async e=>{
   else if(act==='back')go('home');
   else if(act==='close')a.closest('dialog').close();
   else if(act==='pause'&&job){job.stop=true;toast('Pausando após o trecho atual…')}
-  else if(act==='resume'){const x=books.find(k=>k.id===a.dataset.id);startJob(x,'translate')}
+  else if(act==='resume'){const x=books.find(k=>k.id===a.dataset.id);startJob(x,x.lastMode||'translate')}
   else if(act==='translate')startJob(b,'translate');
   else if(act==='review')startJob(b,'review');
   else if(act==='trch')startJob(b,'translate',i);
@@ -1099,13 +1165,13 @@ function b64ToBuf(s){
 async function putBook(b,buf){await kvSet('zip:'+b.id,buf);await dbPut(b);const i=books.findIndex(k=>k.id===b.id);if(i>=0)books[i]=b;else books.push(b)}
 async function exportBackup(){
   try{toast('Gerando backup…');const z=new JSZip();z.file('books.json',JSON.stringify(books));
-    for(const b of books)z.file('epubs/'+b.id+'.epub',await kvGet('zip:'+b.id));
+    for(const b of books){const data=await kvGet('zip:'+b.id);if(data)z.file('epubs/'+b.id+'.epub',data)}
     download2(await z.generateAsync({type:'blob',compression:'STORE'}),'lotus-backup.zip');toast('Backup gerado')}
   catch(err){toast('Erro ao gerar backup: '+(err&&err.message||err))}
 }
 function download2(blob,name){deliver(blob,name)}
 $('#bkIn').onchange=async e=>{
-  const fl=[...e.target.files];if(!fl.length)return;let st='lendo o arquivo',n=0,skip=0;
+  const fl=[...e.target.files];if(!fl.length)return;if(job){toast('Pause a tradução antes de importar um backup');return}let st='lendo o arquivo',n=0,skip=0;
   try{
     for(const f of fl){
       const h=new Uint8Array(await f.slice(0,2).arrayBuffer());
