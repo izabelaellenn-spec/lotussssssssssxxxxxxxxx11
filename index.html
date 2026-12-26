@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fbf5ef"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="application-name" content="Lotus">
-<link rel="manifest" href="manifest.webmanifest?v=2"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-180.png?v=2">
+<meta name="theme-color" content="#FAF7F5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="application-name" content="Lotus">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/icon-96.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
 <title>Lotus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
@@ -118,7 +118,7 @@ summary{cursor:pointer;font-weight:600}.toc .wt{font-size:24px}
 dialog{border:0;border-radius:28px;padding:26px;width:min(460px,92vw);color:var(--ink);background:var(--paper);box-shadow:0 40px 90px #3f2a2766}dialog::backdrop{background:#3f2a2780;backdrop-filter:blur(4px)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--wine);color:#fff;padding:11px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;font-size:14px;box-shadow:0 18px 30px -12px #7a2e3acc}.toast.on{opacity:1;transform:translate(-50%,0)}
 .sban{background:#fdebc8;color:#7a5410;padding:12px 16px;font-size:14px}
-
+.wv{display:none}.wv2{position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none}
 @media(max-width:1180px){.cols{display:flex;flex-direction:column;gap:26px}.aside{display:contents}#cPlay{order:-1}#cStat{order:1}}
 @media(max-width:860px){
 .shell{display:block;padding:12px 12px 104px}
@@ -171,6 +171,22 @@ section.swap{animation:swap .4s ease both}
 .chb .tools .btn{padding:6px 12px}
 
 </style>
+<style>
+:root,:root[data-theme=day]{--cream:#F3F5F7;--paper:#fff;--blush:#F7E4ED;--line:#E0CED8;--wine:#25283D;--rose:#8DA1B9;--red:#b4587a;--ink:#25283D;--mut:#5f6d86;--gold:#8DA1B9}
+html:not([data-theme=night]) body{background:#F7E4ED}
+html[data-theme=night]{--cream:#171925;--paper:#25283D;--blush:#3b3650;--wine:#8DA1B9;--line:#44445f;--rose:#E0CED8;--ink:#F3F5F7;--mut:#b4bfd0}
+html[data-theme=night] body{background:#171925}
+.shell{background:var(--cream);border-radius:34px;margin:14px auto;max-width:1320px;box-shadow:0 40px 80px -50px #25283d88}
+.btn{background:var(--wine);box-shadow:0 12px 22px -14px #25283daa}.btn.rose{background:#b4587a}
+html[data-theme=night] .btn:not(.ghost){color:#171925}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+html[data-theme] .case{background:var(--paper);box-shadow:0 20px 40px -30px #25283d66;border:1px solid var(--line)}
+html[data-theme] .shelf{background:linear-gradient(#0000 0 182px,var(--blush) 182px 194px,var(--line) 194px 197px,#25283d14 197px 210px,#0000 210px) 0 0/100% var(--rh) repeat-y}
+.topcat{display:none}.bar i{background:linear-gradient(90deg,var(--rose),var(--wine))}
+.tab:hover{background:var(--blush)!important}
+.bhead .acts{gap:8px}
+@media(max-width:760px){.shell{margin:0;border-radius:0}html[data-theme] .shelf{background:linear-gradient(#0000 0 158px,var(--blush) 158px 170px,var(--line) 170px 173px,#0000 173px) 0 0/100% var(--rh) repeat-y}}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -196,16 +212,16 @@ section.swap{animation:swap .4s ease both}
     <h2>Configurações</h2>
     <div class="panel">
       <label class="f" for="apiKey">Chave da API do Gemini</label>
-      <input id="apiKey" type="password" data-k="apiKey" autocomplete="off" placeholder="Cole sua chave aqui">
+      <input id="apiKey" type="password" data-k="apiKey" autocomplete="off" placeholder="Uma ou várias chaves, separadas por vírgula">
       <small class="h">Fica salva só neste navegador e é enviada apenas ao Google.</small>
       <label class="f" for="model">Modelo</label>
       <input id="model" type="text" data-k="model" list="models">
-      <datalist id="models"><option value="gemini-3.5-flash-lite"><option value="gemini-3.8-flash"><option value="gemini-3.6-flash"><option value="gemini-3.1-flash-lite"></datalist>
+      <datalist id="models"><option value="gemini-3.5-flash-lite"><option value="gemini-3.5-flash"><option value="gemini-2.5-pro"><option value="gemini-2.5-flash"><option value="gemini-2.5-flash-lite"></datalist>
       <small class="h">Pro traduz melhor; Flash é mais rápido e tem limite maior.</small>
       <p class="meta" style="margin-top:14px">Idiomas fixos: inglês ou chinês → português do Brasil. Nenhum outro idioma é permitido na tradução.</p>
       <div class="row" style="align-items:flex-start">
         <div style="flex:1;min-width:180px"><label class="f" for="temp">Criatividade (0 a 1)</label><input id="temp" type="number" step="0.1" min="0" max="1" data-k="temp"></div>
-        <div style="flex:1;min-width:180px"><label class="f" for="chunk">Caracteres por envio</label><input id="chunk" type="number" step="500" min="800" max="5000" data-k="chunk"></div>
+        <div style="flex:1;min-width:180px"><label class="f" for="chunk">Caracteres por envio</label><input id="chunk" type="number" step="500" min="800" max="8000" data-k="chunk"></div>
       </div>
       <label class="f" for="think">Raciocínio interno do modelo</label>
       <select id="think" data-k="think"><option value="min">Mínimo (gasta menos tokens)</option><option value="default">Padrão do Gemini</option></select>
@@ -215,7 +231,7 @@ section.swap{animation:swap .4s ease both}
     </div>
     <div class="panel">
       <h3>Segundo plano</h3>
-      <small class="h">No computador, a tradução costuma seguir com a aba em segundo plano. No Android, o sistema pode pausar o site: deixe o app aberto. O progresso fica salvo e pode ser retomado.</small>
+      <small class="h">Enquanto traduz, o site tenta continuar com a aba em segundo plano: mantém a tela acesa, toca um áudio mudo e mostra uma notificação de mídia. Ele não roda com o navegador fechado ou encerrado pelo celular. Se o Chrome for fechado, a tradução retoma sozinha quando você reabrir o site. Dica: não feche o Chrome pelos apps recentes e tire a economia de bateria dele. Ative os avisos para saber quando terminar.</small>
       <div class="row" style="margin-top:10px"><button class="btn ghost sm" id="notifBtn">Ativar avisos</button></div>
     </div>
     <div class="panel">
@@ -233,6 +249,8 @@ section.swap{animation:swap .4s ease both}
   </section>
   <section id="s-book" hidden></section>
 </main></div>
+<video class="wv" id="wakev" src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAA+UbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAF3AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAABJF0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAF3AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAeAAAAEOAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAABdwAAAAAAABAAAAAAQJbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAwAAABIABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAADtG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAA3RzdGJsAAAAuHN0c2QAAAAAAAAAAQAAAKhhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAeABDgBIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALmF2Y0MBQsAV/+EAF2dCwBXaB4I/rARAAAADAEAAAAYDxYuoAQAEaM48gAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAC2gAAAtoAAAABhzdHRzAAAAAAAAAAEAAABIAAAEAAAAABxzdHNzAAAAAAAAAAMAAAABAAAAJwAAADMAAAAcc3RzYwAAAAAAAAABAAAAAQAAAAEAAAABAAABNHN0c3oAAAAAAAAAAAAAAEgAAASzAAAAUAAAAFoAAABZAAAAWAAAAFcAAABLAAAAPQAAAC8AAAAvAAAANQAAACgAAAAsAAAAKAAAACAAAAAgAAAACwAAAAsAAAALAAAACwAAAAsAAAALAAAACwAAAAsAAAALAAAAGgAAAB4AAAApAAAANwAAADsAAAAuAAAAMgAAACoAAAA3AAAAQQAAAEEAAABGAAAAUgAAAfMAAAITAAAAhAAAAFUAAABCAAACWgAAAj8AAAA/AAAAKQAAAhQAAAHmAAAB2wAAAcEAAAGvAAABmgAAAAsAAAALAAAACwAAAAsAAAALAAAACwAAAAsAAAALAAAACwAAAAsAAAAcAAAALQAAACYAAAApAAAAKQAAACsAAAAuAAAANQAAAC0AAAEwc3RjbwAAAAAAAABIAAAP2QAAFJwAABT8AAAVYgAAFcsAABYvAAAWlgAAFvEAABc6AAAXeQAAF7QAABf5AAAYMQAAGGkAABihAAAYzQAAGP0AABkYAAAZLwAAGUoAABlhAAAZfAAAGZMAABmuAAAZyQAAGeAAABoKAAAaNAAAGm0AABq0AAAa+wAAGzkAABt3AAAbsQAAG/gAABxFAAAclgAAHOgAAB1KAAAfSQAAIWwAACIAAAAiYQAAIrMAACUZAAAnaAAAJ7cAACfsAAAqEAAALAIAAC3tAAAvvgAAMXkAADMjAAAzOgAAM1UAADNsAAAzhwAAM6IAADO5AAAz1AAAM+sAADQGAAA0IQAANEkAADSGAAA0uAAANPEAADUqAAA1YQAANZ8AADXgAAAKLXRyYWsAAABcdGtoZAAAAAMAAAAAAAAAAAAAAAIAAAAAAAAXcAAAAAAAAAAAAAAAAQEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAACRlZHRzAAAAHGVsc3QAAAAAAAAAAQAAF3AAAAQAAAEAAAAACaVtZGlhAAAAIG1kaGQAAAAAAAAAAAAAAAAAAKxEAAQNmFXEAAAAAAAtaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAFNvdW5kSGFuZGxlcgAAAAlQbWluZgAAABBzbWhkAAAAAAAAAAAAAAAkZGluZgAAABxkcmVmAAAAAAAAAAEAAAAMdXJsIAAAAAEAAAkUc3RibAAAAH5zdHNkAAAAAAAAAAEAAABubXA0YQAAAAAAAAABAAAAAAAAAAAAAQAQAAAAAKxEAAAAAAA2ZXNkcwAAAAADgICAJQACAASAgIAXQBUAAAAAAD6AAAAFkgWAgIAFEghW5QAGgICAAQIAAAAUYnRydAAAAAAAAD6AAAAFkgAAACBzdHRzAAAAAAAAAAIAAAEDAAAEAAAAAAEAAAGYAAAC4HN0c2MAAAAAAAAAPAAAAAEAAAABAAAAAQAAAAIAAAAEAAAAAQAAAAQAAAADAAAAAQAAAAUAAAAEAAAAAQAAAAYAAAADAAAAAQAAAAcAAAAEAAAAAQAAAAkAAAADAAAAAQAAAAoAAAAEAAAAAQAAAAsAAAADAAAAAQAAAAwAAAAEAAAAAQAAAA4AAAADAAAAAQAAAA8AAAAEAAAAAQAAABAAAAADAAAAAQAAABEAAAAEAAAAAQAAABMAAAADAAAAAQAAABQAAAAEAAAAAQAAABUAAAADAAAAAQAAABYAAAAEAAAAAQAAABcAAAADAAAAAQAAABgAAAAEAAAAAQAAABoAAAADAAAAAQAAABsAAAAEAAAAAQAAABwAAAADAAAAAQAAAB0AAAAEAAAAAQAAAB8AAAADAAAAAQAAACAAAAAEAAAAAQAAACEAAAADAAAAAQAAACIAAAAEAAAAAQAAACQAAAADAAAAAQAAACUAAAAEAAAAAQAAACYAAAADAAAAAQAAACcAAAAEAAAAAQAAACgAAAADAAAAAQAAACkAAAAEAAAAAQAAACsAAAADAAAAAQAAACwAAAAEAAAAAQAAAC0AAAADAAAAAQAAAC4AAAAEAAAAAQAAADAAAAADAAAAAQAAADEAAAAEAAAAAQAAADIAAAADAAAAAQAAADMAAAAEAAAAAQAAADUAAAADAAAAAQAAADYAAAAEAAAAAQAAADcAAAADAAAAAQAAADgAAAAEAAAAAQAAADkAAAADAAAAAQAAADoAAAAEAAAAAQAAADwAAAADAAAAAQAAAD0AAAAEAAAAAQAAAD4AAAADAAAAAQAAAD8AAAAEAAAAAQAAAEEAAAADAAAAAQAAAEIAAAAEAAAAAQAAAEMAAAADAAAAAQAAAEQAAAAEAAAAAQAAAEYAAAADAAAAAQAAAEcAAAAEAAAAAQAAAEgAAAADAAAAAQAAAEkAAAAEAAAAAQAABCRzdHN6AAAAAAAAAAAAAAEEAAAAFQAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAABUAAAAEAAAABAAAAAQAAAE0c3RjbwAAAAAAAABJAAAPxAAAFIwAABTsAAAVVgAAFbsAABYjAAAWhgAAFuEAABcuAAAXaQAAF6gAABfpAAAYIQAAGF0AABiRAAAYwQAAGO0AABkIAAAZIwAAGToAABlVAAAZbAAAGYcAABmeAAAZuQAAGdQAABn6AAAaKAAAGl0AABqkAAAa7wAAGykAABtrAAAboQAAG+gAABw5AAAchgAAHNwAAB06AAAfPQAAIVwAACHwAAAiVQAAIqMAACUNAAAnWAAAJ6cAACfgAAAqAAAAK/YAAC3dAAAvrgAAMW0AADMTAAAzLgAAM0UAADNgAAAzdwAAM5IAADOtAAAzxAAAM98AADP2AAA0EQAAND0AADR2AAA0rAAANOEAADUaAAA1VQAANY8AADXUAAA2DQAAABpzZ3BkAQAAAHJvbGwAAAACAAAAAf//AAAAHHNiZ3AAAAAAcm9sbAAAAAEAAAEEAAAAAQAAAGJ1ZHRhAAAAWm1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAALWlsc3QAAAAlqXRvbwAAAB1kYXRhAAAAAQAAAABMYXZmNjAuMTYuMTAwAAAACGZyZWUAACZybWRhdN4CAExhdmM2MC4zMS4xMDIAAjBADgAAAnsGBf//d9xF6b3m2Ui3lizYINkj7u94MjY0IC0gY29yZSAxNjQgcjMxMDggMzFlMTlmOSAtIEguMjY0L01QRUctNCBBVkMgY29kZWMgLSBDb3B5bGVmdCAyMDAzLTIwMjMgLSBodHRwOi8vd3d3LnZpZGVvbGFuLm9yZy94MjY0Lmh0bWwgLSBvcHRpb25zOiBjYWJhYz0wIHJlZj0xIGRlYmxvY2s9MTowOjAgYW5hbHlzZT0weDE6MHgxIG1lPWhleCBzdWJtZT0yIHBzeT0xIHBzeV9yZD0xLjAwOjAuMDAgbWl4ZWRfcmVmPTAgbWVfcmFuZ2U9MTYgY2hyb21hX21lPTEgdHJlbGxpcz0wIDh4OGRjdD0wIGNxbT0wIGRlYWR6b25lPTIxLDExIGZhc3RfcHNraXA9MSBjaHJvbWFfcXBfb2Zmc2V0PTAgdGhyZWFkcz0xIGxvb2thaGVhZF90aHJlYWRzPTEgc2xpY2VkX3RocmVhZHM9MCBucj0wIGRlY2ltYXRlPTEgaW50ZXJsYWNlZD0wIGJsdXJheV9jb21wYXQ9MCBzdGl0Y2hhYmxlPTEgY29uc3RyYWluZWRfaW50cmE9MCBiZnJhbWVzPTAgd2VpZ2h0cD0wIGtleWludD0yNTAga2V5aW50X21pbj0xMiBzY2VuZWN1dD00MCBpbnRyYV9yZWZyZXNoPTAgcmNfbG9va2FoZWFkPTEwIHJjPWNyZiBtYnRyZWU9MSBjcmY9MzAuMCBxY29tcD0wLjYwIHFwbWluPTAgcXBtYXg9NjkgcXBzdGVwPTQgaXBfcmF0aW89MS40MCBhcT0xOjEuMDAAgAAAAjBliIQV/4f+NigAHr7v3x8RC+/GYNtMjmODrX+3w/wRCRdccdEQj6Tk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5oYFbJnFXKmPphGuuuuuuuuuuuuuuuuuuuuuuuuuuKhwrLb3e6px5BKH/9hEOjtXXXXXXXXXXXXXXXXXXXXXXXXXXXMw4K9kS4MXQtTDNS11111111111111111111111111zMOObJnHkx9TDdddddddddddddddddddddddddddcUw0K2f1lJOymHa666666666666666666666666665mHD+8rjSYTDtdddddddddddddddddddddddddddQ05nEf1MO111111111111111111111111111xUNHU3vetdmD/+wVV7+mG6666666666666666666666666664hhwHzLzOI89TDtddddddddddddddddddddddddddczDh1MqcYQJh2uuuuuuuuuuuuuuuuuuuuuuuuuuuKYaELJJ9a+Zyf1MM111111111111111111111111111zMOA7eW0P/7CInVMK111111111111111111111111111zMODyCdNHwS5TH111111111111111111111111111zQQD1Oyh//YRBGOx9dddddddddddddddddddddddddddc0ESypgjrrrrrrrrrrrrrrrrrrrrrrrrrrrrqCIzCYbrrrrrrrrrrrrrrrrrrrrrrrrrrrrwEYIAcBGCAHARggBwEYIAcAAABMQZogR8N+erP///////////////////////4Jq1rW6HorxnisOeD07wLUIBuHYQGw9g6h6M8IYdrjYIY7Mw7Nxbz0O1z8Oxg2HoNsPQEYIAcBGCAHARggBwEYIAcAAABWQZpA3w/Wu////////////////////////zVT9eK/QbPQ3xIcWta8Rh3ghrXUPeBahAFvCAMYdrD2DKHsGHBRQT6HcH2eNh2Iw9BNh6CzD0F2HoE7D0ABGCAHARggBwEYIAcAAABVQZpgnwbgJRa6////////////////////////JWn5MOwQAKPqiPwoBHhzlrWHoQDcC1CAKYehgFqvx4C8h3A8Q9h6HsE0PQkCWHoIMPDYRnoePGweQAEYIAcBGCAHARggBwEYIAcAAABUQZqAI/BzWjj/hkGH//////////////////////xcIK/gs4QNwthuEKEU/DHhDDkEAGPwScEAEmBYgg8EGHYQ8dh3BpD0EWHoMsPDYdnoePw8fgeIARggBwEYIAcBGCAHAAAAU0GaoCPwYgfOGQh/hYDb/////////////////////+f6JUdhuBmAeeOho+i6PcoOOHsNxGHoQ8Rh2Evg+h2CDwth2UCRjIfgOyHfD0CFh4Xz0BpQARggBwEYIAcBGCAHARggBwAAAEdBmsAn1AjgJT/AxgLT/////////////////////7i6DD8CABzg6hDDsNeEQJHgcocgoq8PYHDGw3Atch2EsPDeO0PH8RwHfAEYIAcBGCAHARggBwEYIAcAAAA5QZrgI9xPif/////////////////////w/AhASeEKCjHBQDuHIYCSJ3E4dhDD0JYegiw8Nh2fIBLIARggBwEYIAcBGCAHAAAAK0GbACvD+DrwcIPdwIICAV4c9jIfgOobhDD0EwZ4LgQw7hjE8OjeIvIBSoABGCAHARggBwEYIAcBGCAHAAAAK0GbIP1g44R8v//////////////////////AhQ9CWpsOQx4ew7joewSQC0QBGCAHARggBwEYIAcAAAAxQZtA34ELwj78b//////////////////////BB8Qr8R8NQ3gs4YEcIYcwSQ9gRoBhoAEYIAcBGCAHARggBwEYIAcAAAAkQZtgV+BS8/Cfn//////////////////////5IewlD2CSAaSAARggBwEYIAcBGCAHARggBwAAAChBm4BH4GDwj///////////////////////8LfFcPYcwQZ4dh0/ANJAARggBwEYIAcBGCAHAAAAJEGboFfgYlfxP///////////////////////4WxkPwHUO+AcKAEYIAcBGCAHARggBwEYIAcAAAAcQZvAV+Bo/////////////////////////gHggAEYIAcBGCAHARggBwAAABxBm+B/4Gj////////////////////////+AeCAARggBwEYIAcBGCAHARggBwAAAAdBmgB/AP/AARggBwEYIAcBGCAHARggBwAAAAdBmiB/AP/AARggBwEYIAcBGCAHAAAAB0GaQH8A/8ABGCAHARggBwEYIAcBGCAHAAAAB0GaYH8A/8ABGCAHARggBwEYIAcAAAAHQZqAfwD/wAEYIAcBGCAHARggBwEYIAcAAAAHQZqgfwD/wAEYIAcBGCAHARggBwAAAAdBmsB/AP/AARggBwEYIAcBGCAHARggBwAAAAdBmuB/AP/AARggBwEYIAcBGCAHARggBwAAAAdBmwB/AP/AARggBwEYIAcBGCAHAAAAFkGbIH8O8gUcV83/XHzEfu/fD5eAeGABGCAHARggBwEYIAcBGCAHAAAAGkGbQH8OQE18TwKIEEEQWVanREHoEsC3AOHAARggBwEYIAcBGCAHAAAAJUGbYH8NwNH/B9QYdwK4EkEtVqLi6i47IAdgcQNfAkhtYIe8A0sBGCAHARggBwEYIAcBGCAHAAAAM0GbgH8NwMEgWd/hnh7wRg3BVVVVVVVVVRooOfhEEavwMoF+HYEAI8CiBRV4eghAwwDDwAEYIAcBGCAHARggBwEYIAcAAAA3QZugfw3BN+gtlwQfOFBqqqqqqq1VVWjFBv8Ew6oE8C+hjIc/J4HkBAw7ApeAiwEzD0HICVgFpgEYIAcBGCAHARggBwAAACpBm8B/DcLf8Ncb6VBuTxXrwJIHGHM/BIFuCkCTDuBLh+GMPcgWcV3AKXABGCAHARggBwEYIAcBGCAHAAAALkGb4H8ORFBjv42HaJaDkdxzD3jIcF8OQdBzwU/VkOxXwQw7gnh+LBDD2BzgEtgBGCAHARggBwEYIAcAAAAmQZoAfw3BMBA/xH8HUd4QoMS4kF8OQl4RBjD2GYehb4K4ewIcAlsBGCAHARggBwEYIAcBGCAHAAAAM0GaIH8Nwv+ghO5ONhelQO+g13j4cw3wgbwTw7gt8EMO4V4RAgw9huHoOQGzD3Jiu4DxgAEYIAcBGCAHARggBwEYIAcAAAA9QZpAbw3gRudIIVxngqoLvDdebxH3DkJebwUgIOHoEEBTw7Fg5h6Mw9CXFsNMnh6BHAIzD2Ai4ejwGDAacAEYIAcBGCAHARggBwAAAD1BmmBvDYn4K/+EMNni8cQETTw9CfFsr3Qe9eh2GQNeLcuSh2CcBa8GICnh353NEPYCBh7AVcPYDDh47wEvARggBwEYIAcBGCAHARggBwAAAEJBmoBvDkHYZ5/Nhz4thZ3Z3hw/wQrHPaHIf0Enr+8OndqLd5EaBZP4t23Q7gf4fkw8d4eFEIoewCRw8dlh7AKHB7ABGCAHARggBwEYIAcAAABOQZqgTw4JjA0pmCkCt+HBM/Nh06Fw8eXFMPOHzssHY/Vb/h+Ow6d8W6G8Onc3xIDbh3kLe87ImHhbp7w9CQBAYeOyJh4cTeHjuLh4+ZiAARggBwEYIAcBGCAHARggBwAAAe9liIIH///8EUUAAQYvRwADUnJycnJycnJycnJycnJycnJycnJycnJycnJyf+H/gsCgrFeIq3v4jBo6AS4jVDtdddddddddddddddddddddddddddMONmJzqh2uuuuuuuuuuuuuuuuuuuuuuuuuuumHFM6G9Q7XXXXXXXXXXXXXXXXXXXXXXXXXXXT0w06huuuuuuuuuuuuuuuuuuuuuuuuuuuunphpNQ3XXXXXXXXXXXXXXXXXXXXXXXXXXXTDjaeodrrrrrrrrrrrrrrrrrrrrrrrrrrrphxU9Q7XXXXXXXXXXXXXXXXXXXXXXXXXXXT0w0hKG6666666666666666666666666666eZhrVQ3XXXXXXXXXXXXXXXXXXXXXXXXXXXHMNG//69OhqG6666666666666666666666666664SYa//1y0zpvUN11111111111111111111111111109PXXXXXXXXXXXXXXXXXXXXXXXXXXXXHMNf6/4p+r3+obrrrrrrrrrrrrrrrrrrrrrrrrrrrpho3ToShuuuuuuuuuuuuuuuuuuuuuuuuuuuuOYa/X/06ahuuuuuuuuuuuuuuuuuuuuuuuuuuuunp666666666666666666666666666645hj9a/XHOhr/Wv4BGCAHARggBwEYIAcAAAIPQYiIT///wRRQABA49HAAJSYuTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5P/4fwsFr3Fd40///+Hg+vXXXXXXXXXXXXXXXXXXXXXXXXXXXXTDh+odrrrrrrrrrrrrrrrrrrrrrrrrrrrrmYcP6qHa6666666666666666666666666666YcdQ7XXXXXXXXXXXXXXXXXXXXXXXXXXXHQgGlM/r9aimKble/1DddddddddddddddddddddddddddddczDQNdA6obrrrrrrrrrrrrrrrrrrrrrrrrrrrioWDSmGvfxTtza1vdQvXXXXXXXXXXXXXXXXXXXXXXXXXXXTCxeKcfpKtfqF6666666666666666666666666666YWLzOdS6oXrrrrrrrrrrrrrrrrrrrrrrrrrrrmYULzUzj6ZLqhWuuuuuuuuuuuuuuuuuuuuuuuuuuumFi8U9dfqF6666666666666666666666666665mGnvMSt6huuuuuuuuuuuuuuuuuuuuuuuuuuuuZhgKKBlEjyBQzXXXXXXXXXXXXXXXXXXXXXXXXXXXMQNFY1Gvb/VQ3XXXXXXXXXXXXXXXXXXXXXXXXXXUsrDhOZ16oZrrrrrrrrrrrrrrrrrrrrrrrrrrqeV4phxWb39R9ddddddddddddddddddddddddddTxpAsVhevmddYABGCAHARggBwEYIAcBGCAHAAAAgEGaQE/AQH//////////////////////43juxP+HDsTn4eO8PQMeHRC52HC8Onh3gTwMkOnl4Qw6f44fDsEYEDkw7HC+FMOx3hLDscCbwJEOw1wkw8p8/WocOzhpTMdxzEG+yHIEAG3CHHdLDkJC+EOEmVjR361hyEPHcW4wgR3AARggBwEYIAcBGCAHARggBwAAAFFBmmBPA8CmJh4/Dx4UDSmB6BPATEPQbgVIdERPBeBQh2CMGH0OdDsIeOwdHY+HsD54HLwLkOQwD3hAbx2HIU83jsNnmDSmYKgLvDQG3Gyi9PgBGCAHARggBwEYIAcAAAA+QZqATwFoIYmHj8PQECARKHoFkBVQ6I+BJATEOwfgKSBaiMOwUA34jzUGHhyGAvwwC3wZQ3BRs3//wRB1fLABGCAHARggBwEYIAcBGCAHAAACVkGIqH///8EUUAAQYvRwADUnJycnJycnJycnJycnJycnJycnJycnJycnJycnJ1E1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111xULAJHrjy9/UL1111111111111111111111111111/lbaW1hgPXvfB1eofrrrrrrrrrrrrrrrrrrrrrrrrrrrjoU//9bM32t8gLBV8f/X1D9ddddddddddddddddddddddddddf/DythAORW/ve43b3+0v/6BHryOqh2uuuuuuuuuuuuuuuuuuuuuuuuuuOhD//12bLaXyBEcN//8pdy16/WtRxgqLW91UN11111111111111111111111111xUOAQsRxxr3+Bf/8/e/1j0dRuF7I8G/66h2uuuuuuuuuuuuuuuuuuuuuuuuuvtYi2tDkCIeBf5f/K1hAtevXGKGwWt78svL9hvr1o79a1DdddddddddddddddddddddddddcVDQI6Yca9/hy+xfH93e+uJuute43Eh+jL+tZCEPj+ERdB1iia666666666666666666666666+1iJitbyAlC18XeIIUFxJAG8XbM0u0PkCNGKUN4ABGCAHARggBwEYIAcAAAI7QYiwT///wRRQABA49HAAJSYuTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OT///h4SvXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXUKF6hWuuuuuuuuuuuuuuuuuuuuuuuuuuuon/LtCWIBFFfe97g6vUN111111111111111111111111111wtHADNvk+vf/1VTXv9mL4E3yAqECwevqF6666666666666666666666666664kgcApTrBd4jH0MGuC9Q7XXXXXXXXXXXXXXXXXXXXXXXXXXFQoAkeTe417/Iml2l+C7XGevr3ExAk/RlqHa6666666666666666666666666+1iJpWDyBELAv5iQnVWB5xdEsgnBGClDdddddddddddddddddddddddddf9i+1sFwUvcXXv+34W/DnrrBjR1da3xKIFwqdD0QxIuSI9RNdddddddddddddddddddddddcd//+uTBtIg+QIhAF///lyDj9a9cS0Ngn+okkIyjwbXMwvR1gAEYIAcBGCAHARggBwEYIAcAAAA7QZrgT8BAf////////////////////////4BDRETD0CPh068G+HYCpAdXAhgIiHDwkaWGAjx2HejOQfQBGCAHARggBwEYIAcBGCAHAAAAJUGbAE8ApR2Jh7A3w6J+GQcw4IWugtKHIKANfAjASeOw5/onQQQBGCAHARggBwEYIAcAAAIQQYjIf///wRRQABBi9HAANScnJycnJycnJycnJycnJycnJycnJycnJycnJycnUTXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXNDQAzd6T6AHVDdddddddddddddddddddddddddddc0NAE30nW4XUaSAhZR1dg2BQ5P6huuuuuuuuuuuuuuuuuuuuuuuuuuuaGAAzb+stUSQwEejT6AsriMC6yrAQxpSh+uuuuuuuuuuuuuuuuuuuuuuuuuoWASPXHsikWUvsojv3vgsPiJQLrVYHjgs5EUuVvwt61VRew6HUJ1111111111111111111111111GBx75CUhaVsoru73d7g6LxDKBddWAxcHVEqFwK5Dp7W//wRC14+DrIARggBwEYIAcBGCAHARggBwAAAeJBiNBP///BFFAAEDj0cAAlJi5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5P//+HhK9dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddc0OAhKOqF1UO111111111111111111111111111zQ4CEodUC9E4E1viGVlQ7XXXXXXXXXXXXXXXXXXXXXXXXXX/Isi/EBzv3vcF7lly/zXu7/qKJ2JwXSQHZioVrrrrrrrrrrrrrrrrrrrrrrrrr/kTy/iApv3e7uC99//4Ke/qKJ2Jx5eRiSFHMqO4AEYIAcBGCAHARggBwAAAddBiNhP///BFFAAEDj0cAAlJi5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5P//+HhK9dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddf+WRDliA9e+++C9UP111111111111111111111111111DAce/8il6N3d3d994LPiGUMj8Ms7UJ1111111111111111111111111zQkCEzqjJyIZE+UuQve7vd7gsJxGH8gIYLxOHwKB0HvABGCAHARggBwEYIAcBGCAHAAABvWWIhBP///BFFAAEDj0cAAlJi5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5P//+HhK9ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddc0MAj3QZP/KUuQpu7u7u9wX9QvXXXXXXXXXXXXXXXXXXXXXXXXXXNCgIQodUC9EqGQfhsOIUP5AQwXwBGCAHARggBwEYIAcBGCAHAAABq0GIiE///8EUUAAQOPRwACUmLk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk///4eEr111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111zQ4CEMdULr+JZfou7u7ve8f8ABGCAHARggBwEYIAcAAAGWQYiQf///wRRQABBi9HAANScnJycnJycnJycnJycnJycnJycnJycnJycnJycnU9ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddeAEYIAcBGCAHARggBwEYIAcAAAAHQZpgfwD/wAEYIAcBGCAHARggBwAAAAdBmoB/AP/AARggBwEYIAcBGCAHARggBwAAAAdBmqB/AP/AARggBwEYIAcBGCAHAAAAB0GawH8A/8ABGCAHARggBwEYIAcBGCAHAAAAB0Ga4H8A/8ABGCAHARggBwEYIAcBGCAHAAAAB0GbAH8A/8ABGCAHARggBwEYIAcAAAAHQZsgfwD/wAEYIAcBGCAHARggBwEYIAcAAAAHQZtAbwD/wAEYIAcBGCAHARggBwAAAAdBm2BvAP/AARggBwEYIAcBGCAHARggBwAAAAdBm4BvAP/AARggBwEYIAcBGCAHARggBwAAABhBm6BPAPCb+tcfOEhXd39cFB+fAiVnEHYBGCAHARggBwEYIAcAAAApQZvATwDSnjgQ/oD0WAmESDgIECVDpv//hevXgoUMIYCLAgKKXnAbeHIBGCAHARggBwEYIAcBGCAHAAAAIkGb4E8A0uBq4FEEUO4NvBdwMOHDf//C4SXr0YrAz6gUcNwBGCAHARggBwEYIAcAAAAlQZoATwDDwSAfoewKCCDPApQ71dUCXhw3mf/wiJowHgR9QZ4bgAEYIAcBGCAHARggBwEYIAcAAAAlQZogTwC04GqHsCx4FaHc6CHcQ+DvDn4OQLK9UGeG8CwgmieHoAEYIAcBGCAHARggBwEYIAcAAAAnQZpATwCl4GqHsC14FqHeghqHoICeCPwZQ5/E8Mgp4Tw3/q/FavDUARggBwEYIAcBGCAHAAAAKkGaYE8AluB2h6HgEhD2BS4OAEBDsGALqwcQ5+CkCTDv4XBj8gQe8OeHoAEYIAcBGCAHARggBwEYIAcAAAAxQZqATwCH4H6HpgOkPYFbwKUO7h6ENQnhyGvBBh38LYd6E1wVgceCkDCgx3AkgIGG4AEYIAcBGCAHARggBwAAAClBmqBPAeMFADSh7A5Q9gWvAtQ7vwvDu8WwoHB6odhLAuQxzuMsp4VhqN4CAExhdmM2MC4zMS4xMDIAAjBADgEYIAcBGCAHARggBw==" autoplay muted loop playsinline preload="auto"></video>
+<video class="wv2" id="wakev2" loop playsinline preload="auto"></video>
 <dialog id="dEdit">
   <h3>Editar epub</h3>
   <label class="f" for="eTitle">Nome do livro</label><input id="eTitle" type="text">
@@ -264,8 +282,8 @@ const IMG={"bunny": "data:image/webp;base64,UklGRkJOAABXRUJQVlA4IDZOAADw/ACdASpA
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const XH='http://www.w3.org/1999/xhtml',EPUB='http://www.idpf.org/2007/ops',XMLNS='http://www.w3.org/2000/xmlns/';
 const LANGS=[['pt-BR','português do Brasil']];
-const DEF={apiKey:'',model:'gemini-3.5-flash-lite',target:'pt-BR',source:'',temp:0.6,chunk:5000,think:'min',extra:'',theme:'day',fs:17,sort:'add'};
-let S={...DEF,...JSON.parse(localStorage.getItem('luna')||'{}'),target:'pt-BR',source:''};if(S.chunk>5000)S.chunk=5000;if(!S.think)S.think='min';if(S.model==='gemini-2.5-flash')S.model='gemini-3.5-flash-lite';
+const DEF={apiKey:'',model:'gemini-3.5-flash-lite',target:'pt-BR',source:'',temp:0.2,chunk:3500,think:'min',extra:'',theme:'day',fs:17,sort:'add'};
+let S={...DEF,...JSON.parse(localStorage.getItem('luna')||'{}'),target:'pt-BR',source:''};if(S.chunk===3000||S.chunk===6000)S.chunk=8000;if(!S.think)S.think='min';if(!S.v3){S.v3=1;if(S.model==='gemini-3.5-flash')S.model='gemini-3.5-flash-lite';localStorage.setItem('luna',JSON.stringify(S))}if(!S.v2){S.v2=1;S.temp=0.2;S.chunk=3500;if(/flash-lite|^gemini-2\.5-flash$/.test(S.model))S.model='gemini-3.5-flash-lite';localStorage.setItem('luna',JSON.stringify(S))}
 const tname=()=>(LANGS.find(l=>l[0]===S.target)||LANGS[0])[1];
 
 /* ---------- armazenamento ---------- */
@@ -308,33 +326,21 @@ const resolve=(base,href)=>decodeURIComponent(new URL(href,'http://x/'+base).pat
 const rel=(from,to)=>{const f=from.split('/').slice(0,-1),t=to.split('/');let i=0;while(i<f.length&&f[i]===t[i])i++;return '../'.repeat(f.length-i)+t.slice(i).join('/')};
 const BLOCK='p,h1,h2,h3,h4,h5,h6,li,dt,dd,blockquote,figcaption,td,th,div,caption,pre';
 function leafBlocks(doc){const body=doc.body||doc.getElementsByTagName('body')[0];if(!body)return[];const r=[...body.querySelectorAll(BLOCK)].filter(e=>!e.querySelector(BLOCK+',img,svg')&&e.textContent.trim());return r.length||!body.textContent.trim()?r:[body]}
-/* lê TODO o texto, inclusive o que divide espaço com imagens, <br> ou outros blocos */
-function segments(doc){
-  const body=doc.body||doc.getElementsByTagName('body')[0];if(!body)return[];
-  const STOP='br,img,svg,hr,ul,ol,table,tr,tbody,section,article,aside,header,footer,nav,'+BLOCK,out=[];
-  const walk=el=>{
-    if(el!==body&&!el.querySelector(STOP)){if(el.textContent.trim())out.push(el);return}
-    let run=[];
-    const flush=()=>{if(run.some(n=>n.nodeType!==8&&n.textContent.trim())){const w=doc.createElementNS(el.namespaceURI,'span');el.insertBefore(w,run[0]);run.forEach(n=>w.appendChild(n));out.push(w)}run=[]};
-    for(const n of [...el.childNodes]){
-      if(n.nodeType!==1){run.push(n);continue}
-      if(/^(script|style)$/i.test(n.localName))flush();
-      else if(n.matches(STOP)||n.querySelector(STOP)){flush();if(!/^(br|img|svg|hr)$/i.test(n.localName))walk(n)}
-      else run.push(n);
-    }
-    flush();
-  };
-  walk(body);return out;
-}
 const clean=e=>e.textContent.replace(/\s+/g,' ').trim();
 
 /* ---------- tela sempre acesa ---------- */
-let wl=null;
+const wv=$('#wakev2');wv.src=$('#wakev').src;let wl=null;
 function setWake(on){$('#wake').classList.toggle('on',on);$('#wake span').textContent=on?'tela acesa':'toque para manter acesa';const d=$('#wdot');if(d)d.classList.toggle('on',on);const w=$('#wtxt');if(w)w.textContent=on?'tela acesa':'toque na tela'}
 async function keepAwake(){
-  try{if(!('wakeLock' in navigator)||(wl&&!wl.released))return;wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>setWake(false));setWake(true)}catch(e){setWake(false)}
+  try{if('wakeLock' in navigator){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>setWake(false));setWake(true);return}}catch(e){}
+  try{wv.muted=false;wv.volume=1;await wv.play()}catch(e){try{wv.muted=true;await wv.play()}catch(e2){}}
+  try{if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'Lotus',artist:'tela acesa durante a tradução'})}catch(e){}
+  setWake(!wv.paused)
 }
+wv.onplaying=()=>setWake(true);wv.onpause=()=>setWake(false);
+setInterval(()=>{if(wv.paused&&document.visibilityState==='visible')wv.play().catch(()=>{})},10000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake()});
+['click','touchstart'].forEach(ev=>addEventListener(ev,()=>{if((wv.paused||wv.muted)&&!(wl&&!wl.released))keepAwake()},{passive:true}));
 $('#wake').onclick=keepAwake;
 
 /* ---------- gifs do topo ---------- */
@@ -392,9 +398,9 @@ async function importEpub(file,onp,partial){
     const it=map[ref.getAttribute('idref')];if(!it)continue;
     if(!/x?html/.test(it.getAttribute('media-type')||'')||(it.getAttribute('properties')||'').split(/\s+/).includes('nav'))continue;
     const path=resolve(opfPath,it.getAttribute('href')),f=zip.file(path);if(!f)continue;
-    const lb=segments(parseDoc(await f.async('string'))),src=lb.map(clean);
+    const lb=leafBlocks(parseDoc(await f.async('string'))),src=lb.map(clean);
     if(!src.some(t=>/\p{L}/u.test(t)))continue;
-    const h=lb[0]&&(lb[0].closest('h1,h2,h3,h4,h5,h6')||lb[0]),head=!!h&&(/^h[1-6]$/i.test(h.localName)||/chapter|capitulo|title|heading/i.test(h.getAttribute('class')||'')||/^(chapter|cap[ií]tulo|第|prologue|epilogue|volume|part)/i.test(src[0])||(src[0].length<60&&!/[.!?。！？”"’']$/.test(src[0])));
+    const h=lb[0],head=!!h&&(/^h[1-6]$/i.test(h.localName)||/chapter|capitulo|title|heading/i.test(h.getAttribute('class')||'')||/^(chapter|cap[ií]tulo|第|prologue|epilogue|volume|part)/i.test(src[0])||(src[0].length<60&&!/[.!?。！？”"’']$/.test(src[0])));
     chapters.push({path,src,tgt:[],reviewed:false,head});
   }
   if(partial)chapters.forEach(c=>{c.tgt=c.src.slice(0,doneCount(c.src))});
@@ -402,11 +408,48 @@ async function importEpub(file,onp,partial){
   let cover=null;const ci=findCover(opf);
   if(ci){const f=zip.file(resolve(opfPath,ci.getAttribute('href')));if(f)cover=await blobThumb(await f.async('blob'))}
   const g=n=>byLocal(opf,n)[0]?.textContent.trim()||'';
-  const b={id:'b'+Date.now()+Math.random().toString(36).slice(2,6),title:g('title')||file.name.replace(/\.epub$/i,''),author:g('creator'),cover,opfPath,chapters,glossary:'',seg:2,created:Date.now()};
+  const b={id:'b'+Date.now()+Math.random().toString(36).slice(2,6),title:g('title')||file.name.replace(/\.epub$/i,''),author:g('creator'),cover,opfPath,chapters,glossary:'',created:Date.now()};
   await kvSet('zip:'+b.id,buf);await dbPut(b);books.push(b);return b;
 }
 
 /* ---------- prompts ---------- */
+const IDS={type:'ARRAY',items:{type:'OBJECT',properties:{i:{type:'INTEGER'},t:{type:'STRING'}},required:['i','t']}};
+async function askIds(system,head,list){
+  const out=await gemini(system,head+JSON.stringify(list.map((x,i)=>typeof x==='string'?{i,o:x}:{i,...x})),IDS);
+  if(!Array.isArray(out)||out.length!==list.length)throw new Error('quantidade de parágrafos divergente');
+  const r=Array(list.length);for(const x of out){if(!x||!(x.i>=0&&x.i<list.length)||r[x.i]!==undefined)throw new Error('parágrafos repetidos ou fora de ordem');r[x.i]=x.t}
+  return r;
+}
+const norm=t=>String(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
+function dupIdx(src,tgt){const seen=new Map(),bad=[];tgt.forEach((t,i)=>{const k=norm(t||'');if(k.length<30)return;const j=seen.get(k);if(j===undefined)seen.set(k,i);else if(norm(src[j])!==norm(src[i]))bad.push(j,i)});return bad}
+const GLUE=/(?<!\p{L})(?:voc[eê]s?(?:sabe|sabem|não|está|vai|pode|tem|que|quer|acha)|(?:eu|ele|ela)(?:não|sei|estava|disse)|não(?:sei|é|pode|quero)|que(?:você|não))(?!\p{L})/iu;
+/* nomes: lê o glossário "original = Nome | gênero" */
+const gloss=b=>(b.glossary||'').split('\n').map(l=>{const m=l.match(/^\s*(.+?)\s*=\s*([^|(]+)/);return m&&{o:m[1].trim(),n:m[2].trim()}}).filter(Boolean);
+function fixNames(b,t){
+  for(const {n} of gloss(b)){const p=n.split(/\s+/);if(p.length<2||n.length<6)continue;
+    const k=norm(n);t=t.replace(new RegExp('(?<!\\p{L})\\p{Lu}\\p{Ll}+[ -]?\\p{L}+(?!\\p{L})','gu'),m=>norm(m)===k&&m!==n?n:m)}
+  return t;
+}
+function near(a,b){if(a===b||Math.abs(a.length-b.length)>1)return false;let i=0;while(a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)}
+function badName(b,s,t){
+  for(const {o,n} of gloss(b)){if(n.length<6||!s.includes(o)||t.includes(n))continue;
+    const len=n.split(/\s+/).length,w=t.match(/\p{L}+/gu)||[];
+    for(let i=0;i+len<=w.length;i++){const c=w.slice(i,i+len).join(' ');if(/^\p{Lu}/u.test(c)&&near(c,n))return 'nome escrito errado: '+c+' (correto: '+n+')'}}
+  return null;
+}
+async function learnNames(b,ch){
+  if(ch.named)return;
+  const sys='Extraia do trecho de romance TODOS os nomes próprios e apelidos de pessoas e animais, e nomes de lugares e organizações. Para cada um: o = exatamente como está escrito no original; n = grafia para a tradução em português (chinês: pinyin sem tons; nomes de animais NUNCA são traduzidos pelo sentido: 栗子 vira Lizi); g = masculino, feminino, animal macho, animal fêmea, lugar, grupo ou "?" quando o texto não deixar claro. Não invente.';
+  const schema={type:'ARRAY',items:{type:'OBJECT',properties:{o:{type:'STRING'},n:{type:'STRING'},g:{type:'STRING'}},required:['o','n','g']}};
+  try{
+    const out=await gemini(sys+((b.glossary||'').trim()?'\nJá registrados (não repita):\n'+b.glossary:''),ch.src.join('\n').slice(0,16000),schema);
+    const have=new Set(gloss(b).map(x=>x.o));
+    for(const x of out||[])if(x.o&&x.n&&!have.has(x.o)&&ch.src.some(s=>s.includes(x.o))){have.add(x.o);b.glossary=((b.glossary||'').trim()+'\n'+x.o+' = '+x.n+' | '+x.g).trim()}
+    ch.named=true;await dbPut(b);
+  }catch(e){if(e instanceof Stop||e.fatal)throw e;log('Nomes: '+e.message)}
+}
+const RULES='\n\nREGRAS INVIOLÁVEIS DE NOMES E GÊNERO: use a grafia EXATA do glossário, letra por letra, na mesma ordem (sobrenome primeiro). O gênero indicado no glossário manda em todos os pronomes, artigos e adjetivos (ele/ela, dele/dela, o/a, cansado/cansada). Em chinês 他 = ele, 她 = ela, 它 = animal ou coisa; na fala, TA e sujeitos ocultos se resolvem pelo contexto e pelo glossário. Nome de animal nunca é traduzido pelo sentido (Lizi continua Lizi; um cão chamado 小黑 é Xiao Hei, nunca "Pretinho"). Se o original for inglês, mantenha o nome como está. NUNCA junte palavras (errado: "vocêsabe"). Cada item i corresponde só ao item i: nunca repita a tradução de outro item.';
+
 function glossBlock(b){return((b.ctx||'').trim()?'\n\nCONTEXTO DO LIVRO (informado pelo usuário; respeite época, gênero, tom e público):\n'+b.ctx.trim():'')+((b.glossary||'').trim()?'\n\nGLOSSÁRIO (use exatamente esta grafia):\n'+b.glossary.trim():'')}
 const extraBlock=()=>S.extra.trim()?'\n\nINSTRUÇÕES ADICIONAIS DO USUÁRIO:\n'+S.extra.trim():'';
 const srcName=()=>'inglês ou chinês (identifique sozinho)';
@@ -423,8 +466,8 @@ REGRAS, por prioridade:
 10. VOZ DO AUTOR E DOS PERSONAGENS: reproduza o estilo do autor (ritmo, extensão das frases, formalidade, humor, lirismo, ironia, figuras de linguagem e imagens poéticas) e o jeito de falar de cada personagem (culto, rude, infantil, arrogante, cortesão, sarcástico), sempre consistente. Cartas, poemas, versos e inscrições mantêm a forma (linhas, paralelismo, rima quando possível) em português do Brasil. Expressões idiomáticas e chengyus: equivalente brasileiro natural de mesmo sentido, ou paráfrase curta preservando a imagem quando ela importa. Onomatopeias e interjeições: equivalentes brasileiros (ah, hum, ei, tsc), nunca no idioma original.
 11. CONSISTÊNCIA: mesmo termo para o mesmo conceito (técnicas, níveis de cultivo, títulos, parentesco, lugares) em todo o livro; siga o glossário, o contexto do livro e o contexto anterior; sem glossário, escolha uma forma natural e mantenha-a.
 12. AUTO-VERIFICAÇÃO antes de responder, item por item: (a) nenhum caractere ou palavra de outro idioma; (b) nada de português de Portugal; (c) nada omitido, resumido, inventado ou alterado em comparação com o original; (d) nomes, números, aspas e pontuação preservados; (e) leitura fluida, como um romance brasileiro bem editado, fiel à época e ao autor; (f) mesma quantidade de itens. Corrija tudo antes de devolver.
-SAÍDA: a entrada é um array de objetos {i, t}. Devolva um array JSON de objetos {i, t}, um para CADA item, com o mesmo i e, em t, a tradução integral daquele item. Nunca una, divida nem pule itens.${glossBlock(b)}${extraBlock()}`}
-function sysReview(b){return `Você é revisor literário rigoroso. Cada item é {o, t}: o = original, t = tradução para ${tname()}. Corrija SÓ problemas reais em t:
+SAÍDA: array JSON de objetos {i, t}: um para cada item da entrada, com o mesmo i; t = tradução do campo o. Nunca una, divida, pule nem repita itens.${RULES}${glossBlock(b)}${extraBlock()}`}
+function sysReview(b){return `Você é revisor literário rigoroso. Cada item é {i, o, t}: o = original, t = tradução para ${tname()}. Corrija SÓ problemas reais em t:
 - omissões, trechos resumidos e frases do original ausentes (reinsira, traduzindo fielmente); acréscimos ou invenções (remova); erros de sentido;
 - qualquer trecho, palavra ou caractere em inglês, chinês, japonês, coreano, espanhol, russo ou outro idioma que não seja português do Brasil (traduza), e português de Portugal (vocabulário, ortografia, 'estar a + infinitivo', ênclise, 'tu' com conjugação lusitana): converta para o português do Brasil;
 - palavras censuradas, suavizadas ou mascaradas (█ ■ * etc.): restaure por extenso e com a força original;
@@ -432,7 +475,7 @@ function sysReview(b){return `Você é revisor literário rigoroso. Cada item é
 - travessão (—) usado em falas no lugar das aspas do original: PROIBIDO; restaure as mesmas aspas do original;
 - números, datas, quantidades, nomes, parentescos, relações e ordem dos fatos diferentes do original; trechos inventados, repetidos ou resumidos;
 - anacronismos e registro incompatível com a época, o gênero e o personagem (gíria moderna em história antiga, solenidade em cena cotidiana); perda da voz do autor, do humor ou da ironia; tratamentos (você/senhor/Vossa Majestade) e termos inconsistentes;
-- frases com cara de tradução (sintaxe do original, decalques, repetição de nomes/pronomes, mecânicas ou truncadas): reescreva com fluidez natural brasileira, sem mudar o sentido.\nSAÍDA (economize saída): array JSON de strings, mesma quantidade e ordem. Se t está correto, devolva "" (string vazia). Só nos itens com problema devolva o texto final COMPLETO e corrigido de t. Sem notas.\n${glossBlock(b)}${extraBlock()}`}
+- frases com cara de tradução (sintaxe do original, decalques, repetição de nomes/pronomes, mecânicas ou truncadas): reescreva com fluidez natural brasileira, sem mudar o sentido.\nConfira também, item por item: pronomes e concordância de gênero contra o original e o glossário; grafia de cada nome; nome de animal traduzido (restaure o pinyin/original); palavras grudadas; parágrafo que repete outro ou não corresponde a o (retraduza de o).\nSAÍDA: array JSON de objetos {i, t}, um por item. Se está correto, t = "". Se há problema, t = tradução final COMPLETA e corrigida.${RULES}\n${glossBlock(b)}${extraBlock()}`}
 
 /* ---------- pós-processamento de diálogos ---------- */
 const QP={'“':'”','"':'"','«':'»','「':'」','『':'』','„':'“'};
@@ -469,88 +512,39 @@ const polish=(s,t)=>matchQuotes(s,dashToQuotes(s,heads(String(t))));
 /* ---------- Gemini ---------- */
 const SAFE=['HARM_CATEGORY_HARASSMENT','HARM_CATEGORY_HATE_SPEECH','HARM_CATEGORY_SEXUALLY_EXPLICIT','HARM_CATEGORY_DANGEROUS_CONTENT','HARM_CATEGORY_CIVIC_INTEGRITY'].map(category=>({category,threshold:'BLOCK_NONE'}));
 async function nap(s){for(let i=0;i<s;i++){if(job&&job.stop)throw new Stop();await sleep(1000)}}
-let modelOv=null,gap=4500,nextAt=0;
-/* um pedido por vez, com intervalo que se adapta ao limite da chave */
-async function slot(){
-  for(;;){
-    if(job&&job.stop)throw new Stop();
-    const w=nextAt-Date.now();if(w<=0)break;
-    if(w>6000)wnote('respeitando o limite do Gemini: '+Math.ceil(w/1000)+'s');
-    await sleep(Math.min(w,1000));
-  }
-  nextAt=Date.now()+gap;
-}
-async function quota(r){
-  let e={};try{e=(await r.json()).error||{}}catch(x){}
-  const d=e.details||[],v=d.flatMap(x=>x.violations||[]),msg=String(e.message||'');
-  const info=d.find(x=>x.retryDelay),ids=v.map(x=>x.quotaId||'').join(' ');
-  return{msg:msg.slice(0,200),wait:info?parseFloat(info.retryDelay):0,
-    daily:/PerDay|per day|daily/i.test(ids+' '+msg),
-    zero:v.some(x=>String(x.quotaValue)==='0')||/limit:\s*0(?![\d.])/.test(msg)};
-}
+let modelOv=null;
 const wnote=m=>{if(job){job.label=(job.label||'').replace(/ · ⏳.*$/,'')+' · ⏳ '+m;try{rr()}catch(e){}}};
-/* rodízio de modelos: cada um tem cota própria; um modelo lotado "descansa" e outro assume */
-const FALLBACK=['gemini-3.5-flash-lite','gemini-3.1-flash-lite','gemini-3.8-flash','gemini-3.6-flash'];
-const cool={},dead={};
-function resetModels(){for(const k in cool)delete cool[k];for(const k in dead)delete dead[k]}
-async function pickModel(){
-  if(modelOv)return modelOv;
-  const pool=[...new Set([S.model,...FALLBACK])];
-  for(;;){
-    if(job&&job.stop)throw new Stop();
-    const alive=pool.filter(m=>!dead[m]);
-    if(!alive.length){const e=new Error('Nenhum modelo disponível agora. '+pool.map(m=>m+': '+dead[m]).join(' | ')+'. O progresso está salvo.');e.fatal=true;throw e}
-    const free=alive.find(m=>!(cool[m]>Date.now()));if(free)return free;
-    const w=Math.min(...alive.map(m=>cool[m]))-Date.now();
-    wnote('Gemini ocupado, tentando de novo em '+Math.ceil(w/1000)+'s');await sleep(Math.min(Math.max(w,0),1000));
-  }
-}
 async function gemini(system,user,schema){
-  let hits=0,busy=0,think=true;const forced=!!modelOv;
-  for(;;){
-    const M=await pickModel();
-    const body={systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:user}]}],safetySettings:SAFE,
-      generationConfig:{temperature:+S.temp,responseMimeType:'application/json',responseSchema:schema||{type:'ARRAY',items:{type:'STRING'}}}};
-    if(/gemini-3/.test(M)){delete body.generationConfig.temperature;if(S.think!=='default'&&think)body.generationConfig.thinkingConfig={thinkingLevel:/pro/.test(M)?'LOW':'MINIMAL'}}
-    else if(S.think!=='default'&&think&&/2\.5/.test(M))body.generationConfig.thinkingConfig={thinkingBudget:/pro/.test(M)?128:0};
-    /* falha passageira: o modelo descansa; o trabalho não é abandonado */
-    const rest=(why,s)=>{
-      if(forced&&++busy>=3){const e=new Error(why);e.fatal=true;throw e}
-      cool[M]=Date.now()+s*1000;log(M+': '+why+' (pausa de '+s+'s)');
-    };
-    const drop=why=>{dead[M]=why;log(M+': '+why);if(forced){const e=new Error(why);e.fatal=true;throw e}};
-    await slot();
-    const ac=new AbortController(),t0=Date.now(),to=setTimeout(()=>ac.abort(),90000),tick=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);if(s>=10)wnote('esperando o Gemini há '+s+'s');if(job&&job.stop)ac.abort()},5000);
+  const M=modelOv||S.model,url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(M)}:generateContent`;
+  const body={systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:user}]}],safetySettings:SAFE,
+    generationConfig:{temperature:+S.temp,responseMimeType:'application/json',responseSchema:schema||{type:'ARRAY',items:{type:'STRING'}}}};
+  if(/gemini-3/.test(M)){delete body.generationConfig.temperature;if(S.think!=='default')body.generationConfig.thinkingConfig={thinkingLevel:'LOW'}}
+  else if(S.think!=='default'&&/2\.5/.test(M))body.generationConfig.thinkingConfig={thinkingBudget:/pro/.test(M)?128:0};
+  let wait=5;
+  for(let a=0;a<8;a++){
+    if(job&&job.stop)throw new Stop();
+    const ac=new AbortController(),to=setTimeout(()=>ac.abort(),150000);
     try{
-      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(M)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.apiKey},body:JSON.stringify(body),signal:ac.signal});
+      let r;
+      try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKeyNow()},body:JSON.stringify(body),signal:ac.signal})}
+      catch(e){const m=e.name==='AbortError'?'API demorou demais, tentando de novo':'sem conexão, nova tentativa em '+wait+'s';log(m);wnote(m);await nap(wait);wait=Math.min(wait*2,60);continue}
       if(r.ok){
-        gap=Math.max(4500,Math.round(gap*.9));
-        const j=await r.json(),c=j.candidates&&j.candidates[0],um=j.usageMetadata||{};usage.calls++;usage.in+=um.promptTokenCount||0;usage.out+=um.candidatesTokenCount||0;usage.th+=um.thoughtsTokenCount||0;
+        countDay();const j=await r.json(),c=j.candidates&&j.candidates[0],um=j.usageMetadata||{};usage.calls++;usage.in+=um.promptTokenCount||0;usage.out+=um.candidatesTokenCount||0;usage.th+=um.thoughtsTokenCount||0;
         if(!c){const pf=j.promptFeedback||{};throw new Error('Bloqueado pela API: '+(pf.blockReason||'sem resposta')+(pf.blockReasonMessage?' ('+pf.blockReasonMessage+')':''))}
         const txt=((c.content&&c.content.parts)||[]).map(p=>p.text||'').join('');
         if(c.finishReason==='MAX_TOKENS')throw new Error('Resposta cortada');
         if(!txt){const bl=(c.safetyRatings||[]).filter(x=>x.blocked).map(x=>x.category.replace('HARM_CATEGORY_','')).join(',');throw new Error('Resposta vazia ('+(c.finishReason||'?')+(bl?': '+bl:'')+')')}
         try{return JSON.parse(txt)}catch(e){throw new Error('JSON inválido')}
       }
-      if(r.status===429){
-        const q=await quota(r);
-        if(q.zero)drop('sem cota para a sua chave');
-        else if(q.daily)drop('cota diária esgotada');
-        else{const s=Math.min(120,Math.ceil(q.wait||15*++hits)+1);gap=Math.min(15000,Math.round(gap*1.3));rest('limite por minuto (429)',s)}
-        continue;
-      }
-      if([500,502,503,504].includes(r.status)){rest('servidor lotado ('+r.status+')',Math.min(300,30*++hits));continue}
+      if(r.status===429){const tx=await r.clone().text();if(/PerDay|per day|daily/i.test(tx)){const e=new Error('Cota diária da API esgotada. Continue amanhã ou troque de modelo/chave.');if(nextKey()){log('Cota esgotada, trocando de chave');a--;continue}e.fatal=true;throw e}}
+      if([429,500,502,503,504].includes(r.status)){const m=`API ocupada (${r.status}), nova tentativa em ${wait}s (${a+1}/8)`;log(m);wnote(m);await nap(wait);wait=Math.min(wait*2,60);continue}
       let m=r.status;try{m=(await r.json()).error.message}catch(e){}
-      if(r.status===400&&think&&/think/i.test(String(m))){think=false;continue}
-      if(r.status===404){drop('modelo indisponível (404)');continue}
+      if(r.status===400&&/think/i.test(String(m))&&body.generationConfig.thinkingConfig){const tc=body.generationConfig.thinkingConfig;if(tc.thinkingLevel==='MINIMAL')tc.thinkingLevel='LOW';else delete body.generationConfig.thinkingConfig;continue}
       const e=new Error('API '+r.status+': '+m);e.fatal=true;throw e;
-    }catch(e){
-      if(job&&job.stop)throw new Stop();
-      /* rede caiu, demorou demais ou o Android pausou a página */
-      if(e&&(e.name==='AbortError'||e.name==='TypeError')){rest(e.name==='AbortError'?'sem resposta em 90s':'falha de conexão',Math.min(120,15*++hits));continue}
-      throw e;
-    }finally{clearTimeout(to);clearInterval(tick)}
+    }catch(e){if(e&&e.name==='AbortError'){log('A API demorou demais; tentando de novo');wnote('API demorou demais, tentando de novo');continue}throw e}
+    finally{clearTimeout(to)}
   }
+  const e=new Error('Limite da API atingido. Continue mais tarde.');e.fatal=true;throw e;
 }
 const EN=new Set('the and of to in is you that it was for with he she they i my your this are not but have his her we what there'.split(' ')),ES=new Set('el los las una con muy está también ustedes usted porque cuando pero y'.split(' '));
 const EN2=new Set([...EN,...'at be by from on or an if so did would could will can just then when who how all him them our their been were had has chapter prologue epilogue thank reading author glossary guide notes characters names pronunciation institutions footnotes about'.split(' ')]);
@@ -571,10 +565,10 @@ function badTgt(s,t){
   if(PTPT.test(t)&&!PTPT.test(s))return 'português de Portugal';
   return null;
 }
-function checkArr(out,paras,strict,st=job){
+function checkArr(out,paras,strict){
   if(!Array.isArray(out)||out.length!==paras.length)throw new Error('quantidade de parágrafos divergente');
   out.forEach((t,i)=>{if(typeof t!=='string'||(!t.trim()&&paras[i].trim()))throw new Error('parágrafo vazio')});
-  if(strict)for(let i=0;i<out.length;i++){const r=badTgt(paras[i],out[i]);if(r){if(/^possível/.test(r)){st.fl.push(paras[i]);continue}const e=new Error(r);e.soft=true;e.out=out;throw e}}
+  if(strict)for(let i=0;i<out.length;i++){const r=badTgt(paras[i],out[i]);if(r){if(/^possível/.test(r)){job.fl.push(paras[i]);continue}const e=new Error(r);e.soft=true;e.out=out;throw e}}
 }
 const SENTRE=/[^.!?…。！？]+[.!?…。！？]+["”’」』)]*\s*|[^.!?…。！？]+$/gu;
 const CJKRUN=/[\u3040-\u30ff\u3400-\u9fff][\u3040-\u30ff\u3400-\u9fff\u3000-\u303f\uff00-\uffef]*/g;
@@ -590,61 +584,46 @@ async function fixLeft(b,t){
     let k=0;return t.replace(CJKRUN,m=>{const r=out[k++];return typeof r==='string'&&r.trim()&&!CJKR.test(r)?r.trim():m});
   }catch(e){if(e instanceof Stop||e.fatal)throw e;return t}
 }
-const TRS={type:'ARRAY',items:{type:'OBJECT',properties:{i:{type:'INTEGER'},t:{type:'STRING'}},required:['i','t']}};
-async function askTr(b,paras,ctx,st,hint){
-  const u='LIVRO: '+b.title+(b.author?' ('+b.author+')':'')+(st&&st.chap?' · CAPÍTULO: '+st.chap:'')+'\n\n'+(ctx.length?'CONTEXTO ANTERIOR (já traduzido; NÃO traduza):\n'+ctx.join('\n\n')+'\n\n':'')+(st&&st.ahead&&st.ahead.length?'SEGUE NO ORIGINAL (só contexto; NÃO traduza):\n'+st.ahead.join('\n')+'\n\n':'')+(hint?'ATENÇÃO: '+hint+'\n\n':'')+`TEXTO A TRADUZIR (${paras.length} itens):\n`+JSON.stringify(paras.map((t,i)=>({i,t})));
-  const out=await gemini(sysTranslate(b),u,TRS);
-  if(!Array.isArray(out))throw new Error('resposta fora do formato');
-  const r=Array(paras.length).fill(null);
-  for(const o of out)if(o&&r[o.i]===null&&typeof o.t==='string'&&o.t.trim())r[o.i]=o.t;
-  return r;
+async function keepSoft(b,paras,out){
+  const res=[];
+  for(let i=0;i<out.length;i++){
+    let t=out[i];
+    if(typeof t==='string'&&CJKR.test(t))t=await fixLeft(b,t);
+    if(typeof t==='string'&&badTgt(paras[i],t))job.fl.push(paras[i]);
+    res.push(polish(paras[i],typeof t==='string'?t:paras[i]));
+  }
+  return res;
 }
-/* refaz só os parágrafos com problema, sem gastar pedidos com os que já estão certos */
-async function trChunk(b,paras,ctx,hint='',st=job){
-  const res=Array(paras.length).fill(null),best=res.slice(),score=(s,t)=>Math.min(t.length,s.length*1.3)-1000*cjkN(t);
-  let pend=paras.map((_,i)=>i),note=hint;
-  for(let round=0;round<3&&pend.length;round++){
-    let out;
-    try{out=await askTr(b,pend.map(i=>paras[i]),ctx,st,note)}
-    catch(e){
-      if(e instanceof Stop||e.fatal)throw e;
-      log('Refazendo trecho: '+e.message);usage.retry++;
-      if(pend.length>1){
-        const h=pend.length>>1;
-        for(const g of [pend.slice(0,h),pend.slice(h)]){const o=await trChunk(b,g.map(i=>paras[i]),ctx,hint,st);g.forEach((i,k)=>res[i]=o[k])}
-        pend=[];break;
-      }
-      const i=pend[0],parts=paras[i].length>600?(paras[i].match(SENTRE)||[]):[];
-      if(parts.length>1){
-        const groups=[''];for(const x of parts){if(groups[groups.length-1].length+x.length>paras[i].length/2)groups.push('');groups[groups.length-1]+=x}
-        const g=groups.map(x=>x.trim()).filter(Boolean);
-        if(g.length>1){res[i]=(await trChunk(b,g,ctx,hint,st)).join(' ');pend=[];break}
-      }
-      continue;
-    }
-    const why=new Set(),next=[];
-    pend.forEach((i,k)=>{
-      const t=out[k],r=t===null?'parágrafo faltando':badTgt(paras[i],t);
-      if(!r){res[i]=t;return}
-      why.add(r);next.push(i);
-      if(t!==null&&(best[i]===null||score(paras[i],t)>score(paras[i],best[i])))best[i]=t;
-    });
-    pend=next;
-    if(pend.length){note='a tentativa anterior falhou ('+[...why].join(', ')+'). Traduza cada item por inteiro, frase por frase, em português do Brasil, sem resumir, omitir, suavizar nem acrescentar.';if(round<2){usage.retry++;log('Refazendo '+pend.length+' parágrafo(s): '+[...why].join(', '))}}
+async function trChunk(b,paras,ctx,depth=0,hint='',atom=false){
+  try{
+    const u='LIVRO: '+b.title+(b.author?' ('+b.author+')':'')+(job&&job.chap?' · CAPÍTULO: '+job.chap:'')+'\n\n'+(ctx.length?'CONTEXTO ANTERIOR (já traduzido; NÃO traduza):\n'+ctx.join('\n\n')+'\n\n':'')+(job&&job.ahead&&job.ahead.length?'SEGUE NO ORIGINAL (só contexto; NÃO traduza):\n'+job.ahead.join('\n')+'\n\n':'')+(hint?'ATENÇÃO: '+hint+'\n\n':'')+`TEXTO A TRADUZIR (${paras.length} itens):\n`;
+    const out=await askIds(sysTranslate(b),u,paras);checkArr(out,paras,true);
+    if(dupIdx(paras,out).length)throw new Error('parágrafo duplicado');
+    out.forEach((t,i)=>{const r=GLUE.test(t)?'palavras grudadas':badName(b,paras[i],t);if(r){if(depth<1){const e=new Error(r);e.soft=true;e.out=out;throw e}job.fl.push(paras[i])}});
+    return out.map((t,i)=>fixNames(b,polish(paras[i],t)));
+  }catch(e){
+    if(e instanceof Stop||e.fatal)throw e;
+    if(e.soft){const bd=e.out.map((t,i)=>typeof t==='string'?badTgt(paras[i],t):null).filter(r=>r&&!/^possível/.test(r));if(bd.length&&bd.every(r=>/chinês/.test(r))){log('Corrigindo trechos em chinês restantes');return keepSoft(b,paras,e.out)}}
+    if(e.soft){if(depth<1){usage.retry++;log('Refazendo trecho: '+e.message);return trChunk(b,paras,ctx,depth+1,'a tentativa anterior falhou ('+e.message+'). Traduza TUDO para português do Brasil e escreva todas as palavras por extenso, sem censura. Traduza cada frase integralmente: não resuma, não omita e não acrescente nada que não esteja no original.',atom)}log('Mantido após nova tentativa: '+e.message);return keepSoft(b,paras,e.out)}
+    if(paras.length>1){usage.retry++;const m=paras.length>>1,a=await trChunk(b,paras.slice(0,m),ctx,0,'',atom),c=await trChunk(b,paras.slice(m),[...ctx,...a].slice(-2),0,'',atom);return[...a,...c]}
+    if(depth<2){log('Nova tentativa: '+e.message);return trChunk(b,paras,ctx,depth+1,e.soft?'a tentativa anterior falhou ('+e.message+'). Traduza TUDO para português do Brasil e escreva todas as palavras por extenso, sem censura.':'',atom)}
+    if(e.soft){log('Mantido após 3 tentativas: '+e.message);return keepSoft(b,paras,e.out)}
+    if(!atom){const parts=(paras[0].match(SENTRE)||[]).map(s=>s.trim()).filter(Boolean);
+      if(parts.length>1){const n0=job.fl.length;const o=await trChunk(b,parts,ctx,0,'',true);if(job.fl.length>n0)job.fl.push(paras[0]);return[o.join(' ')]}}
+    log('Trecho não traduzido ('+e.message+'); segue o original');job.fl.push(paras[0]);return[paras[0]];
   }
-  for(const i of pend){
-    let t=best[i];
-    if(t!==null&&CJKR.test(t))t=await fixLeft(b,t);
-    if(t===null||badTgt(paras[i],t))st.fl.push(paras[i]);
-    res[i]=t===null?paras[i]:t;
-  }
-  return res.map((t,i)=>polish(paras[i],t));
 }
 const cjkN=t=>(String(t).match(/[\u3040-\u30ff\u3400-\u9fff]/g)||[]).length;
-const failIdx=ch=>[...new Set([...(ch.fails||[]),...ch.tgt.reduce((a,t,k)=>{if(cjkN(t)&&cjkN(ch.src[k]))a.push(k);return a},[])])].sort((x,y)=>x-y);
-const ALT=['gemini-3.8-flash','gemini-3.6-flash'];
+const failIdx=ch=>{const f=new Set(ch.fails||[]);ch.tgt.forEach((t,k)=>{const r=badTgt(ch.src[k],t)||(GLUE.test(t)?'grudadas':null);if(r&&!/^possível/.test(r))f.add(k)});dupIdx(ch.src,ch.tgt).forEach(k=>f.add(k));return[...f].filter(k=>k<ch.tgt.length).sort((x,y)=>x-y)};
+const keys=()=>S.apiKey.split(/[\s,;]+/).filter(Boolean);let keyI=0,keyTried=0;
+function apiKeyNow(){const k=keys();return k[keyI%k.length]||''}
+function nextKey(){if(++keyTried>=keys().length){keyTried=0;return false}keyI++;return true}
+const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'});
+function dayCount(){try{const d=JSON.parse(localStorage.getItem('lotus_day'));return d&&d.d===today()?d.n:0}catch(e){return 0}}
+function countDay(){keyTried=0;try{localStorage.setItem('lotus_day',JSON.stringify({d:today(),n:dayCount()+1}))}catch(e){}}
+const ALT=['gemini-3.5-flash','gemini-2.5-pro'];
 async function retryFails(b,ch,i){
-  const f=failIdx(ch);ch.fails=f.slice();job.label='Falhas do cap. '+(i+1);job.chap=chTitle(ch,i,b);
+  const f=failIdx(ch);ch.fails=[];job.label='Falhas do cap. '+(i+1);job.chap=chTitle(ch,i,b);
   const H='as tentativas anteriores falharam. Traduza TUDO para português do Brasil, por extenso, sem censura, sem resumir e sem omitir nada.';
   for(const k of f){
     if(job.stop)throw new Stop();
@@ -655,14 +634,14 @@ async function retryFails(b,ch,i){
       if(alt){log('Cap. '+(i+1)+': tentando o modelo '+alt);modelOv=alt}
       try{
         job.fl=[];
-        const o=(await trChunk(b,[src],t?[]:ch.tgt.slice(Math.max(0,k-2),k),t?H:''))[0],r=badTgt(src,o);
+        const o=(await trChunk(b,[src],t?[]:ch.tgt.slice(Math.max(0,k-2),k),0,t?H:''))[0],r=badTgt(src,o);
         if(best===null||cjkN(o)<cjkN(best))best=o;
-        if(!r||/^possível/.test(r)){ok=true;best=o}
+        const dup=ch.tgt.some((x,j)=>j!==k&&norm(o).length>=30&&norm(x)===norm(o)&&norm(ch.src[j])!==norm(src));if((!r||/^possível/.test(r))&&!dup&&!GLUE.test(o)&&!job.fl.length){ok=true;best=o}
       }catch(e){if(e instanceof Stop||!alt)throw e}
       finally{modelOv=null}
     }
-    if(best!==null&&(ok||cjkN(best)<cjkN(ch.tgt[k])))ch.tgt[k]=best;
-    ch.fails=ch.fails.filter(x=>x!==k);if(!ok)ch.fails.push(k);
+    if(ok||(best!==null&&cjkN(best)<cjkN(ch.tgt[k])))ch.tgt[k]=best;
+    if(!ok)ch.fails.push(k);
     await dbPut(b);rr();
   }
   log(`Cap. ${i+1}: ${f.length-ch.fails.length} de ${f.length} recuperados`);
@@ -688,16 +667,16 @@ async function fixTitles(b){
 }
 async function rvChunk(b,pairs){
   try{
-    const out=await gemini(sysReview(b),JSON.stringify(pairs));
-    if(!Array.isArray(out)||out.length!==pairs.length)throw new Error('quantidade de parágrafos divergente');
+    const out=await askIds(sysReview(b),'',pairs);
     const res=[];
     for(let i=0;i<pairs.length;i++){
       const {o,t:old}=pairs[i];let t=out[i];
       if(typeof t!=='string'||!t.trim()||t===old)t=old;
       else{t=polish(o,t);if((old.length>80&&t.length<old.length*.6)||(badTgt(o,t)&&!badTgt(o,old)))t=old}
       if(CJKR.test(t))t=await fixLeft(b,t);
-      res.push(polish(o,t));
+      res.push(fixNames(b,polish(o,t)));
     }
+    if(dupIdx(pairs.map(p=>p.o),res).length>dupIdx(pairs.map(p=>p.o),pairs.map(p=>p.t)).length)throw new Error('revisão duplicou parágrafo');
     return res;
   }catch(e){
     if(e instanceof Stop||e.fatal)throw e;
@@ -708,34 +687,33 @@ async function rvChunk(b,pairs){
 
 /* ---------- tarefas ---------- */
 const isDone=c=>c.tgt.length>=c.src.length;
-const chunkSize=()=>Math.min(5000,Math.max(800,+S.chunk||5000));
 const tot=b=>b.chapters.reduce((a,c)=>a+c.src.length,0),dn=b=>b.chapters.reduce((a,c)=>a+Math.min(c.tgt.length,c.src.length),0);
 const pctRev=b=>{const d=dn(b);return d?Math.floor(b.chapters.reduce((a,c)=>a+(c.reviewed?Math.min(c.tgt.length,c.src.length):Math.min(c.rv||0,c.src.length)),0)/d*100):0};
 const pct=b=>tot(b)?Math.floor(dn(b)/tot(b)*100):0;
 const rr=debounce(()=>renderAll(),350);
 async function trChapter(b,ch,i){
-  job.label='Cap. '+(i+1);
+  job.label='Cap. '+(i+1)+' · lendo nomes';await learnNames(b,ch);
   while(ch.tgt.length<ch.src.length){
     if(job.stop)throw new Stop();
     const d=ch.tgt.length;let n=0,chars=0;job.label='Cap. '+(i+1)+' · '+d+'/'+ch.src.length;
-    const lim=/[\u3400-\u9fff]/.test(ch.src.slice(d,d+3).join(''))?Math.min(chunkSize(),3500):chunkSize();
-    while(d+n<ch.src.length&&n<40&&(n===0||chars+ch.src[d+n].length<=lim)){chars+=ch.src[d+n].length;n++}
+    const lim=/[\u3400-\u9fff]/.test(ch.src.slice(d,d+3).join(''))?Math.min(S.chunk,3500):S.chunk;
+    while(d+n<ch.src.length&&n<30&&(n===0||chars+ch.src[d+n].length<=lim)){chars+=ch.src[d+n].length;n++}
     const pr=(c,k0,k1)=>c.tgt.slice(k0,k1).map((x,y)=>'ORIGINAL: '+c.src[k0+y].slice(0,250)+'\nTRADUÇÃO: '+x.slice(0,300));
     let ctx=pr(ch,Math.max(0,d-3),d);
-    if(ctx.length<3&&i>0&&isDone(b.chapters[i-1])){const P=b.chapters[i-1];ctx=[...pr(P,Math.max(0,P.tgt.length-(3-ctx.length)),P.tgt.length),...ctx]}
-    const st={fl:[],chap:chTitle(ch,i,b),ahead:ch.src.slice(d+n,d+n+1).map(s=>s.slice(0,200))};
-    const out=await trChunk(b,ch.src.slice(d,d+n),ctx,'',st);
-    out.forEach((_,k)=>{if(st.fl.includes(ch.src[d+k]))(ch.fails=ch.fails||[]).push(d+k)});
+    if(ctx.length<3&&i>0){const P=b.chapters[i-1];ctx=[...pr(P,Math.max(0,P.tgt.length-(3-ctx.length)),P.tgt.length),...ctx]}
+    job.ahead=ch.src.slice(d+n,d+n+1).map(s=>s.slice(0,200));job.chap=chTitle(ch,i,b);
+    job.fl=[];const out=await trChunk(b,ch.src.slice(d,d+n),ctx);
+    out.forEach((_,k)=>{if(job.fl.includes(ch.src[d+k]))(ch.fails=ch.fails||[]).push(d+k)});
     ch.tgt.push(...out);job.last=out[out.length-1];await dbPut(b);rr();
   }
   ch.reviewed=false;await dbPut(b);log(`Capítulo ${i+1} traduzido`);
 }
 async function rvChapter(b,ch,i){
-  job.label='Revisando cap. '+(i+1);let changed=0,d=0;ch.rv=0;
+  job.label='Revisando cap. '+(i+1);await learnNames(b,ch);let changed=0,d=0;ch.rv=0;
   while(d<ch.src.length){
     if(job.stop)throw new Stop();
     const pairs=[];let chars=0;
-    while(d+pairs.length<ch.src.length&&pairs.length<60&&(!pairs.length||chars<chunkSize()*1.2)){const k=d+pairs.length;pairs.push({o:ch.src[k],t:ch.tgt[k]});chars+=ch.src[k].length+ch.tgt[k].length}
+    while(d+pairs.length<ch.src.length&&pairs.length<25&&(!pairs.length||chars<S.chunk)){const k=d+pairs.length;pairs.push({o:ch.src[k],t:ch.tgt[k]});chars+=ch.src[k].length+ch.tgt[k].length}
     const out=await rvChunk(b,pairs);
     out.forEach((t,k)=>{if(t!==ch.tgt[d+k]){ch.tgt[d+k]=t;changed++}});
     d+=pairs.length;ch.rv=d;await dbPut(b);rr();
@@ -745,23 +723,24 @@ async function rvChapter(b,ch,i){
 async function startJob(b,mode,only){
   if(job){toast('Já existe uma tarefa em andamento');return}
   if(!S.apiKey.trim()){toast('Cole sua chave do Gemini em Configurações');go('set');return}
-  b.lastError='';if(only==null)b.lastMode=mode;resetModels();job={id:b.id,mode,stop:false,label:'',fl:[],t0:Date.now(),d0:dn(b)};keepAwake();holdBg(mode,b);renderAll();log((mode==='translate'?'Tradução':mode==='retry'?'Nova tentativa':'Revisão')+' iniciada: '+b.title);
+  b.lastError='';job={id:b.id,mode,stop:false,label:'',fl:[],t0:Date.now(),d0:dn(b)};keepAwake();holdBg(mode,b);renderAll();log((mode==='translate'?'Tradução':mode==='retry'?'Nova tentativa':'Revisão')+' iniciada: '+b.title);
   try{
     if(mode!=='translate'&&only==null)await fixTitles(b);
     const idx=only!=null?[only]:b.chapters.map((_,i)=>i);
-    if(mode==='retry'){for(const i of idx){if(job.stop)break;if(failIdx(b.chapters[i]).length)await retryFails(b,b.chapters[i],i)}}
-    else{
-      /* falhas antigas vão uma de cada vez, porque trocam o modelo */
-      if(mode==='review')for(const i of idx){if(job.stop)break;const ch=b.chapters[i],nf=isDone(ch)?failIdx(ch).length:0;if(nf){await retryFails(b,ch,i);if(failIdx(ch).length<nf)ch.reviewed=false}}
-      for(const i of idx){
-        if(job.stop)break;const ch=b.chapters[i];
-        if(mode==='translate'){if(only==null&&isDone(ch))continue;if(only!=null){ch.tgt=[];ch.fails=[];ch.reviewed=false}await trChapter(b,ch,i)}
-        else if(isDone(ch)&&!(only==null&&ch.reviewed))await rvChapter(b,ch,i);
+    for(const i of idx){
+      if(job.stop)break;const ch=b.chapters[i];
+      if(mode==='translate'){if(only==null&&isDone(ch))continue;if(only!=null){ch.tgt=[];ch.fails=[];ch.reviewed=false}await trChapter(b,ch,i)}
+      else if(mode==='retry'){if(failIdx(ch).length)await retryFails(b,ch,i)}
+      else{
+        if(!isDone(ch))continue;
+        const nf=failIdx(ch).length;
+        if(nf){await retryFails(b,ch,i);if(failIdx(ch).length<nf)ch.reviewed=false}
+        if(only==null&&ch.reviewed)continue;
+        await rvChapter(b,ch,i)
       }
     }
-    if(mode==='translate')for(const i of idx){if(job.stop)break;if(failIdx(b.chapters[i]).length)await retryFails(b,b.chapters[i],i)}
     if(!job.stop&&mode!=='review')await fixTitles(b);
-    if(!job.stop){const left=idx.reduce((a,i)=>a+failIdx(b.chapters[i]).length,0);toast(left?'Terminou, mas '+left+' trecho(s) ficaram com falha':'Pronto!');celebrate()}
+    if(!job.stop){toast('Pronto!');celebrate()}
   }catch(e){if(e instanceof Stop)log('Pausado');else{b.lastError=e.message;log('Erro: '+e.message);toast(e.message)}}
   releaseBg(b);job=null;await dbPut(b);renderAll();
 }
@@ -794,7 +773,10 @@ async function buildEpub(b,k){
   const opf=xml(await zip.file(op).async('string')),man=byLocal(opf,'manifest')[0],NS=opf.documentElement.namespaceURI;
   const addItem=(id,href,type,props)=>{if(byLocal(opf,'item').some(i=>i.getAttribute('id')===id))return;const it=opf.createElementNS(NS,'item');it.setAttribute('id',id);it.setAttribute('href',href);it.setAttribute('media-type',type);if(props)it.setAttribute('properties',props);man.appendChild(it)};
   if(b.chapters.some(c=>c.tgt.length)){const l=byLocal(opf,'language')[0];if(l)l.textContent=S.target}
-  try{applyMeta(opf,b.title,b.author||'')}catch(e){log('Metadados não atualizados: '+e.message)}
+  try{
+    const tl=byLocal(opf,'title')[0];if(tl&&b.title)tl.textContent=b.title.replace(/[\s_]*\(?\bkindle\b\)?[\s_]*$/i,'');
+    if(b.author){const cs=byLocal(opf,'creator');let c=cs[0];if(!c){c=opf.createElementNS('http://purl.org/dc/elements/1.1/','dc:creator');byLocal(opf,'metadata')[0].appendChild(c)}c.textContent=b.author;cs.slice(1).forEach(x=>x.remove())}
+  }catch(e){}
   const css=dir+'lb-kindle.css';
   if(k&&k.css){zip.file(css,KCSS);addItem('lb-css','lb-kindle.css','text/css')}
   let cum=0,last=0;const pages=[],toc=[];
@@ -802,7 +784,7 @@ async function buildEpub(b,k){
     const c=b.chapters[i],parts=c.paths||[{path:c.path,n:c.src.length}];let off=0;
     for(const pt of parts){
       const f=zip.file(pt.path);if(!f){off+=pt.n;continue}
-      const doc=parseDoc(await f.async('string')),leaves=(b.seg===2?segments:leafBlocks)(doc),o0=off;
+      const doc=parseDoc(await f.async('string')),leaves=leafBlocks(doc),o0=off;
       if(k&&k.pages&&!doc.documentElement.hasAttribute('xmlns:epub'))doc.documentElement.setAttributeNS(XMLNS,'xmlns:epub',EPUB);
       leaves.forEach((el,j)=>{
         if(j>=pt.n)return;const g=o0+j,has=c.tgt[g]!=null;
@@ -852,191 +834,63 @@ async function buildEpub(b,k){
 }
 function download(blob,name){deliver(blob,name.replace(/[\\/:*?"<>|]/g,'')+'.epub')}
 
-/* ---------- editar epub (nome, autor e capa) ---------- */
-const XLINK='http://www.w3.org/1999/xlink',DC='http://purl.org/dc/elements/1.1/',OPFNS='http://www.idpf.org/2007/opf';
-
-/* grava título e autor no OPF (usada ao salvar e ao exportar) */
-function applyMeta(opf,title,author){
-  const md=byLocal(opf,'metadata')[0];if(!md)throw new Error('o epub não tem a seção de metadados');
-  /* apaga informações de ordenação que ainda guardam o nome antigo */
-  const dropSort=el=>{
-    [...el.attributes].forEach(a=>{if(a.localName==='file-as')el.removeAttributeNode(a)});
-    const id=el.getAttribute('id');if(id)byLocal(opf,'meta').forEach(m=>{if(m.getAttribute('refines')==='#'+id&&m.getAttribute('property')==='file-as')m.remove()});
-  };
-  const add=name=>{const e=opf.createElementNS(DC,'dc:'+name);md.appendChild(e);return e};
-  let t=byLocal(md,'title')[0];
-  if(title&&(!t||t.textContent.trim()!==title)){
-    t=t||add('title');t.textContent=title;dropSort(t);
-    byLocal(md,'meta').forEach(m=>{if(m.getAttribute('name')==='calibre:title_sort')m.remove()});
-  }
-  const cs=byLocal(md,'creator');
-  if((cs[0]?cs[0].textContent.trim():'')===author)return; /* não mudou: preserva coautores */
-  const gone=author?cs.slice(1):cs;
-  gone.forEach(c=>{const id=c.getAttribute('id');if(id)byLocal(opf,'meta').forEach(m=>{if(m.getAttribute('refines')==='#'+id)m.remove()});c.remove()});
-  if(author){const c=cs[0]||add('creator');c.textContent=author;dropSort(c)}
-}
-
-/* converte a imagem escolhida em JPEG */
-async function readCover(file){
-  const url=URL.createObjectURL(file);
+/* ---------- editar epub (nome e capa) ---------- */
+async function saveEdit(){
+  const b=cur(),title=$('#eTitle').value.trim()||b.title,author=$('#eAuthor').value.trim(),file=$('#eCover').files[0];
+  b.title=title;b.author=author;await dbPut(b);renderAll();
+  $('#eErr').style.display='none';
   try{
-    const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('não consegui abrir essa imagem; use JPG, PNG ou WebP'));i.src=url});
-    const W=im.naturalWidth||1200,H=im.naturalHeight||1800,k=Math.min(1,2400/Math.max(W,H));
-    const c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));
-    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
-    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));
-    if(!blob)throw new Error('falha ao converter a imagem da capa');
-    return{blob,w:c.width,h:c.height};
-  }finally{URL.revokeObjectURL(url)}
-}
-
-/* troca a capa em todos os lugares: manifesto, metadados e páginas */
-async function replaceCover(zip,opf,op,img){
-  const man=byLocal(opf,'manifest')[0],md=byLocal(opf,'metadata')[0],spine=byLocal(opf,'spine')[0];
-  if(!man||!md||!spine)throw new Error('a estrutura interna do epub está incompleta');
-  const NS=opf.documentElement.namespaceURI||OPFNS,dir=op.includes('/')?op.slice(0,op.lastIndexOf('/')+1):'';
-  const items=()=>byLocal(opf,'item'),attr=(e,n)=>e.getAttribute(n)||'';
-  const full=i=>resolve(op,attr(i,'href'));
-  const target=(base,href)=>!href||/^(data|https?):/i.test(href)?'':resolve(base,href.split('#')[0]);
-  const isPage=i=>/html/.test(attr(i,'media-type'));
-  const imgsOf=doc=>[...doc.getElementsByTagName('*')].filter(e=>e.localName==='img'||e.localName==='image');
-  const srcOf=e=>e.localName==='img'?attr(e,'src'):e.getAttributeNS(XLINK,'href')||attr(e,'href')||attr(e,'xlink:href');
-
-  let item=findCover(opf);if(item&&!/^image\//.test(attr(item,'media-type')))item=null;
-  const olds=new Set();if(item)olds.add(full(item));
-
-  /* a página de capa pode usar uma imagem diferente da declarada */
-  const guideRef=byLocal(opf,'reference').find(r=>attr(r,'type')==='cover');
-  let pagePath=guideRef?target(op,attr(guideRef,'href')):'';
-  if(!pagePath){
-    const ref=byLocal(spine,'itemref')[0],first=ref&&items().find(i=>attr(i,'id')===attr(ref,'idref'));
-    if(first&&/cover|capa|titlepage/i.test(attr(first,'id')+attr(first,'href')))pagePath=full(first);
-  }
-  if(pagePath&&zip.file(pagePath)){
-    const doc=parseDoc(await zip.file(pagePath).async('string')),list=imgsOf(doc);
-    if(list.length===1&&(doc.documentElement.textContent||'').trim().length<200){const p=target(pagePath,srcOf(list[0]));if(p)olds.add(p)}
-  }
-
-  /* nome novo evita que o leitor mostre a capa antiga guardada em cache */
-  const path=dir+'lotus-capa-'+Date.now()+'.jpg';
-  zip.file(path,await img.blob.arrayBuffer());
-  if(!item){
-    item=opf.createElementNS(NS,'item');
-    let id='lotus-cover',n=1;while(items().some(i=>attr(i,'id')===id))id='lotus-cover-'+n++;
-    item.setAttribute('id',id);man.appendChild(item);
-  }
-  item.setAttribute('href',rel(op,path));item.setAttribute('media-type','image/jpeg');
-  if(attr(opf.documentElement,'version').startsWith('3')){
-    items().forEach(i=>{const p=attr(i,'properties').split(/\s+/).filter(x=>x&&x!=='cover-image');if(i===item)p.push('cover-image');p.length?i.setAttribute('properties',p.join(' ')):i.removeAttribute('properties')});
-  }
-  byLocal(md,'meta').filter(m=>attr(m,'name')==='cover').forEach(m=>m.remove());
-  const meta=opf.createElementNS(NS,'meta');meta.setAttribute('name','cover');meta.setAttribute('content',attr(item,'id'));md.appendChild(meta);
-
-  /* atualiza páginas e CSS que mostravam a capa antiga */
-  let used=0;
-  for(const it of items()){
-    const p=full(it),f=zip.file(p);if(!f)continue;
-    if(isPage(it)){
-      const doc=parseDoc(await f.async('string'));let changed=false;
-      for(const el of imgsOf(doc)){
-        if(!olds.has(target(p,srcOf(el))))continue;
-        const href=encodeURI(rel(p,path));changed=true;used++;
-        if(el.localName==='img'){el.setAttribute('src',href);['width','height','srcset'].forEach(a=>el.removeAttribute(a))}
+    const raw=await kvGet('zip:'+b.id);if(!raw)throw new Error('o arquivo deste livro não está salvo no navegador; importe o backup de novo');
+    const zip=await JSZip.loadAsync(raw);let op=b.opfPath;
+    if(!op||!zip.file(op)){const cx=zip.file('META-INF/container.xml');if(cx){const r=byLocal(xml(await cx.async('string')),'rootfile')[0];if(r)op=r.getAttribute('full-path')}}
+    if(!op||!zip.file(op))throw new Error('não achei o arquivo OPF do epub');
+    const dir=op.includes('/')?op.slice(0,op.lastIndexOf('/')+1):'';
+    const opf=xml(await zip.file(op).async('string')),NS=opf.documentElement.namespaceURI;
+    const t=byLocal(opf,'title')[0];if(t)t.textContent=title;
+    if(author!==(b.author||''))try{
+      const cs=byLocal(opf,'creator');
+      if(!author)cs.forEach(x=>x.remove());
+      else{
+        let c=cs[0];
+        if(!c){c=opf.createElementNS('http://purl.org/dc/elements/1.1/','dc:creator');byLocal(opf,'metadata')[0].appendChild(c)}
+        c.textContent=author;[...c.attributes].forEach(a=>{if(a.localName==='file-as')c.removeAttributeNode(a)});
+        cs.slice(1).forEach(x=>x.remove());
+      }
+    }catch(e2){log('Autor não alterado no OPF: '+e2.message)}
+    let coverErr='';
+    if(file)try{
+      let im;
+      try{im=await createImageBitmap(file)}catch(e0){
+        const u=URL.createObjectURL(file);
+        try{im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('não consegui abrir a imagem escolhida (formato não suportado?)'));i.src=u})}
+        finally{setTimeout(()=>URL.revokeObjectURL(u),5000)}
+      }
+      const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height,k=Math.min(1,1800/Math.max(W,H)),c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));
+      const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+      const it=findCover(opf),old=it?resolve(op,it.getAttribute('href')):'',keep=!!old&&/\.(png|jpe?g)$/i.test(old),png=keep&&/\.png$/i.test(old);
+      const blob=await new Promise(r=>c.toBlob(r,png?'image/png':'image/jpeg',.92));
+      if(!blob)throw new Error('falha ao gerar a imagem da capa');
+      const thumb=await blobThumb(blob);
+      let path;
+      if(keep){path=old;it.setAttribute('media-type',png?'image/png':'image/jpeg')}
+      else{
+        path=dir+'images/lb-cover.jpg';
+        if(it){it.setAttribute('href','images/lb-cover.jpg');it.setAttribute('media-type','image/jpeg')}
         else{
-          el.removeAttribute('href');el.removeAttributeNS(XLINK,'href');el.setAttributeNS(XLINK,'xlink:href',href);
-          el.setAttribute('width',img.w);el.setAttribute('height',img.h);
-          const svg=el.closest('svg');if(svg){svg.setAttribute('viewBox','0 0 '+img.w+' '+img.h);svg.setAttribute('preserveAspectRatio','xMidYMid meet')}
+          const man=byLocal(opf,'manifest')[0],ni=opf.createElementNS(NS,'item');ni.setAttribute('id','lb-cover');ni.setAttribute('href','images/lb-cover.jpg');ni.setAttribute('media-type','image/jpeg');ni.setAttribute('properties','cover-image');man.appendChild(ni);
+          const md=byLocal(opf,'metadata')[0],mt=opf.createElementNS(NS,'meta');mt.setAttribute('name','cover');mt.setAttribute('content','lb-cover');md.appendChild(mt);
         }
       }
-      if(changed)zip.file(p,ser(doc));
-    }else if(attr(it,'media-type')==='text/css'){
-      const css=await f.async('string');
-      const out=css.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g,(m,q,u)=>olds.has(target(p,u))?(used++,'url("'+encodeURI(rel(p,path))+'")'):m);
-      if(out!==css)zip.file(p,out);
-    }
-  }
-
-  /* se nenhuma página mostrava a capa, cria uma no começo do livro */
-  if(!used){
-    const page=dir+'lotus-capa.xhtml';
-    zip.file(page,'<?xml version="1.0" encoding="utf-8"?>\n<html xmlns="'+XH+'"><head><title>Capa</title><style>body{margin:0;padding:0;text-align:center}img{max-width:100%;max-height:100%}</style></head><body><div><img src="'+rel(page,path)+'" alt="Capa"/></div></body></html>');
-    let pi=items().find(i=>full(i)===page);
-    if(!pi){
-      pi=opf.createElementNS(NS,'item');pi.setAttribute('id','lotus-cover-page');pi.setAttribute('href',rel(op,page));pi.setAttribute('media-type','application/xhtml+xml');man.appendChild(pi);
-      const ref=opf.createElementNS(NS,'itemref');ref.setAttribute('idref','lotus-cover-page');spine.insertBefore(ref,spine.firstChild);
-    }
-    let guide=byLocal(opf,'guide')[0];if(!guide){guide=opf.createElementNS(NS,'guide');opf.documentElement.appendChild(guide)}
-    byLocal(guide,'reference').filter(r=>attr(r,'type')==='cover').forEach(r=>r.remove());
-    const g=opf.createElementNS(NS,'reference');g.setAttribute('type','cover');g.setAttribute('title','Capa');g.setAttribute('href',rel(op,page));guide.appendChild(g);
-  }
-
-  /* remove as imagens antigas, se nada mais apontar para elas */
-  for(const old of olds){
-    if(old===path)continue;
-    const name=old.split('/').pop();let inUse=false;
-    for(const n of Object.keys(zip.files)){
-      if(!/\.(x?html?|css|svg)$/i.test(n))continue;
-      const s=await zip.file(n).async('string');if(s.includes(name)||s.includes(encodeURI(name))){inUse=true;break}
-    }
-    if(inUse)continue;
-    items().filter(i=>i!==item&&full(i)===old).forEach(i=>i.remove());
-    zip.remove(old);
-  }
-}
-
-/* mantém título e autor do sumário antigo (NCX) iguais aos novos */
-async function updateNcx(zip,opf,op,title,author){
-  const it=byLocal(opf,'item').find(i=>i.getAttribute('media-type')==='application/x-dtbncx+xml');if(!it)return;
-  const p=resolve(op,it.getAttribute('href')),f=zip.file(p);if(!f)return;
-  const doc=xml(await f.async('string'));if(doc.getElementsByTagName('parsererror').length)return;
-  const set=(tag,v)=>{const e=byLocal(doc,tag)[0],t=e&&byLocal(e,'text')[0];if(t&&v)t.textContent=v};
-  set('docTitle',title);set('docAuthor',author);zip.file(p,serXml(doc));
-}
-
-function openEdit(b){
-  $('#eTitle').value=b.title;$('#eAuthor').value=b.author||'';$('#eCover').value='';$('#eErr').style.display='none';
-  const p=$('#ePrev');p.src=b.cover||'';p.style.display=b.cover?'block':'none';
-  $('#dEdit').showModal();
-}
-function previewCover(){
-  const b=cur(),f=$('#eCover').files[0],p=$('#ePrev');
-  if(p.src.startsWith('blob:'))URL.revokeObjectURL(p.src);
-  p.src=f?URL.createObjectURL(f):(b&&b.cover)||'';p.style.display=p.getAttribute('src')?'block':'none';
-  $('#eErr').style.display='none';
-}
-
-/* salva tudo de uma vez: ou grava o epub inteiro, ou não muda nada */
-let savingEdit=false;
-async function saveEdit(){
-  if(savingEdit)return;
-  const b=cur(),btn=$('[data-act=saveEdit]'),err=$('#eErr');if(!b)return;
-  const title=$('#eTitle').value.trim()||b.title,author=$('#eAuthor').value.trim(),file=$('#eCover').files[0];
-  savingEdit=true;btn.disabled=true;btn.textContent='Salvando…';err.style.display='none';
-  try{
-    const raw=await kvGet('zip:'+b.id);if(!raw)throw new Error('o arquivo deste livro não está salvo no navegador; importe o epub de novo');
-    const zip=await JSZip.loadAsync(raw);
-    let op=b.opfPath;
-    if(!op||!zip.file(op)){
-      const cx=zip.file('META-INF/container.xml'),r=cx&&byLocal(xml(await cx.async('string')),'rootfile')[0];
-      op=r&&r.getAttribute('full-path');
-    }
-    if(!op||!zip.file(op))throw new Error('não achei o arquivo OPF do epub');
-    const opf=xml(await zip.file(op).async('string'));
-    if(opf.getElementsByTagName('parsererror').length)throw new Error('o arquivo OPF está corrompido');
-    applyMeta(opf,title,author);
-    let thumb=b.cover;
-    if(file){const img=await readCover(file);await replaceCover(zip,opf,op,img);thumb=await blobThumb(img.blob)}
-    await updateNcx(zip,opf,op,title,author);
+      zip.file(path,await blob.arrayBuffer());b.cover=thumb;
+    }catch(ec){coverErr=(ec&&ec.message)||String(ec);log('Capa não alterada: '+coverErr)}
     zip.file(op,serXml(opf));
-    if(!zip.file('mimetype'))zip.file('mimetype','application/epub+zip');
-    await kvSet('zip:'+b.id,await (await pack(zip)).arrayBuffer());
-    Object.assign(b,{title,author,cover:thumb,opfPath:op});
-    await dbPut(b);
-    $('#dEdit').close();renderAll();toast('Epub atualizado');
+    await kvSet('zip:'+b.id,await pack(zip));await dbPut(b);
+    $('#dEdit').close();renderAll();toast(coverErr?'Salvo, mas a capa não mudou: '+coverErr:'Epub atualizado');
   }catch(e){
-    log('Erro ao salvar edição: '+(e&&e.stack||e));
-    err.textContent='Não foi possível salvar: '+((e&&e.message)||e);err.style.display='block';
-  }finally{savingEdit=false;btn.disabled=false;btn.textContent='Salvar'}
+    const m=(e&&e.name&&e.name!=='Error'?e.name+': ':'')+(e&&e.message||e);log('Erro ao salvar edição: '+(e&&e.stack||e));
+    const p=$('#eErr');p.textContent='Nome e autor foram salvos no app e sairão certos no epub exportado, mas a capa/arquivo não foi regravado. Motivo: '+m;p.style.display='block';
+  }
 }
 
 /* ---------- interface ---------- */
@@ -1085,16 +939,13 @@ function chBody(b,c,i){
   const paras=showBoth.has(i)?c.src.map((s,j)=>`<div class="pair"><p class="o">${esc(s)}</p>${c.tgt[j]!=null?`<p>${esc(polish(s,c.tgt[j]))}</p>`:'<p class="pend">…</p>'}</div>`).join(''):orig?c.src.map(s=>`<p>${esc(s)}</p>`).join(''):c.src.map((s,j)=>c.tgt[j]!=null?`<p>${esc(polish(c.src[j],c.tgt[j]))}</p>`:`<p class="pend">${esc(s)}</p>`).join('');
   return `<div class="chb"><div class="tools">
     <button class="btn sm ghost" data-act="orig" data-i="${i}">${orig?'Ver tradução':'Ver original'}</button>
-    <button class="btn sm ghost" data-act="both" data-i="${i}">${showBoth.has(i)?'Só tradução':'Lado a lado'}</button><button class="btn sm ghost" data-act="fsm" aria-label="Diminuir letra">A−</button><button class="btn sm ghost" data-act="fsp" aria-label="Aumentar letra">A+</button>
+    <button class="btn sm ghost" data-act="both" data-i="${i}">${showBoth.has(i)?'Só tradução':'Lado a lado'}</button><button class="btn sm ghost" data-act="fsm" aria-label="Diminuir letra">A−</button><button class="btn sm ghost" data-act="fsp" aria-label="Aumentar letra">A+</button><button class="btn sm ghost" data-sepia>Sépia</button>
     <button class="btn sm ghost" data-act="trch" data-i="${i}" ${busy?'disabled':''}>${c.tgt.length?'Traduzir de novo':'Traduzir capítulo'}</button>
-    ${c.fails&&c.fails.length?`<button class="btn sm ghost" data-act="rtch" data-i="${i}" ${busy?'disabled':''}>Tentar ${c.fails.length} falha(s)</button>`:''}
+    ${failIdx(c).length?`<button class="btn sm ghost" data-act="rtch" data-i="${i}" ${busy?'disabled':''}>Corrigir ${failIdx(c).length} falha(s)</button>`:''}
     ${isDone(c)?`<button class="btn sm ghost" data-act="rvch" data-i="${i}" ${busy?'disabled':''}>Revisar capítulo</button>`:''}</div>${paras}${i<b.chapters.length-1?`<div class="tools" style="margin:6px 0 0"><button class="btn sm ghost" data-act="nextch" data-i="${i}">Próximo capítulo →</button></div>`:''}</div>`;
 }
 function renderBook(){
-  const b=cur();if(!b)return;const box=$('#s-book'),same=box.dataset.id===b.id;
-  if(same&&job&&['gloss','bctx','chq'].includes(document.activeElement&&document.activeElement.id))return;
-  const opened=same&&!!box.querySelector('details[open]'),fq=same&&$('#chq')?$('#chq').value:'';box.dataset.id=b.id;
-  const y=scrollY,run=job&&job.id===b.id,p=pct(b),pg=Math.ceil(finalChars(b)/1800);
+  const b=cur();if(!b)return;const y=scrollY,run=job&&job.id===b.id,p=pct(b),pg=Math.ceil(finalChars(b)/1800);
   $('#s-book').innerHTML=`<button class="btn ghost sm" data-act="back">← Voltar</button>
   <div class="panel" style="margin-top:16px">
     <div class="bhead"><div class="bshelf"><div class="bcover ${rib(p)}">${cvr(b)}</div></div>
@@ -1107,21 +958,20 @@ function renderBook(){
       <div class="acts">
         ${run?`<button class="btn rose" data-act="pause">Pausar</button>`:`<button class="btn" data-act="translate" ${job?'disabled':''}>${p?'Continuar tradução':'Traduzir'}</button>`}
         <button class="btn ghost" data-act="review" ${job||!b.chapters.some(isDone)?'disabled':''}>Revisar</button>
-        ${b.chapters.some(c=>c.fails&&c.fails.length)&&!job?`<button class="btn rose" data-act="retryall">Refazer ${b.chapters.reduce((a,c)=>a+(c.fails?c.fails.length:0),0)} trecho(s) falho(s)</button>`:''}
+        ${b.chapters.some(c=>failIdx(c).length)&&!job?`<button class="btn rose" data-act="retryall">Refazer ${b.chapters.reduce((a,c)=>a+failIdx(c).length,0)} trecho(s) falho(s)</button>`:''}
         <button class="btn ghost" data-act="edit" ${job?'disabled':''}>Editar epub</button>
         <button class="btn ghost" data-act="kindle">Formatar p/ Kindle</button>
         <button class="btn ghost" data-act="dl">Baixar epub</button>
       </div></div></div>
     <details style="margin-top:14px"><summary>Nomes próprios e contexto do livro</summary>
       <label class="f" for="bctx">Contexto (época, gênero, tom, público)</label><textarea id="bctx" placeholder="Ex.: xianxia, China antiga (dinastia fictícia), tom épico e sombrio; cortesãos usam linguagem formal; protagonista sarcástico.">${esc(b.ctx||'')}</textarea>
-      <label class="f" for="gloss">Nomes próprios (glossário)</label>
-      <textarea id="gloss" placeholder="Um por linha. Ex.: 林晓 = Lin Xiao&#10;Mimi (gata, não traduzir)">${esc(b.glossary||'')}</textarea></details>
+      <label class="f" for="gloss">Personagens e nomes (preenchido sozinho; corrija o que estiver errado)</label>
+      <textarea id="gloss" placeholder="Um por linha. Um por linha: 林晓 = Lin Xiao | masculino&#10;栗子 = Lizi | animal macho">${esc(b.glossary||'')}</textarea></details>
   </div>
   <div class="panel toc"><h3 class="wt">Sumário</h3><div class="row" style="margin-bottom:10px"><input id="chq" type="search" placeholder="Filtrar capítulos" aria-label="Filtrar capítulos" style="flex:1;min-width:140px"><button class="btn sm ghost" data-act="nextpend">Ir ao pendente</button><button class="btn sm ghost" data-act="closeall">Fechar todos</button></div>${b.chapters.map((c,i)=>{const d=Math.min(c.tgt.length,c.src.length),q=Math.floor(d/c.src.length*100),st=q===100?(c.reviewed?['revisado','rev']:['traduzido','ok']):q>0?[q+'%','']:['original',''];
-    return `<div class="ch ${openCh.has(i)?'open':''}" data-ci="${i}"><button class="chh" data-act="ch" data-i="${i}" aria-expanded="${openCh.has(i)}"><span class="chn">${i+1}</span><span class="cht">${esc(chTitle(c,i))}</span><span class="chip ${st[1]}">${st[0]}</span>${c.fails&&c.fails.length?`<span class="chip">⚠ ${c.fails.length}</span>`:''}<span class="chev"></span></button>${openCh.has(i)?chBody(b,c,i):''}</div>`}).join('')}</div>
+    return `<div class="ch ${openCh.has(i)?'open':''}" data-ci="${i}"><button class="chh" data-act="ch" data-i="${i}" aria-expanded="${openCh.has(i)}"><span class="chn">${i+1}</span><span class="cht">${esc(chTitle(c,i))}</span><span class="chip ${st[1]}">${st[0]}</span>${failIdx(c).length?`<span class="chip">⚠ ${failIdx(c).length}</span>`:''}<span class="chev"></span></button>${openCh.has(i)?chBody(b,c,i):''}</div>`}).join('')}</div>
   <div class="row" style="margin-top:18px"><span class="sp"></span><button class="btn ghost sm" data-act="del">Excluir epub</button></div>`;
   const g=$('#gloss');if(g)g.oninput=()=>{b.glossary=g.value;dbPut(b)};const cx=$('#bctx');if(cx)cx.oninput=()=>{b.ctx=cx.value;dbPut(b)};const cq=$('#chq');if(cq)cq.oninput=()=>{const v=cq.value.trim().toLowerCase();$$('.ch').forEach(x=>x.classList.toggle('hide',!!v&&!x.querySelector('.cht').textContent.toLowerCase().includes(v)))};
-  if(opened)box.querySelector('details').open=true;if(fq&&cq){cq.value=fq;cq.oninput()}
   scrollTo(0,y);
 }
 function renderAll(){renderHome();renderRun();if(curId&&tab==='book')renderBook()}
@@ -1142,7 +992,7 @@ document.addEventListener('click',async e=>{
   else if(act==='back')go('home');
   else if(act==='close')a.closest('dialog').close();
   else if(act==='pause'&&job){job.stop=true;toast('Pausando após o trecho atual…')}
-  else if(act==='resume'){const x=books.find(k=>k.id===a.dataset.id);startJob(x,x.lastMode||'translate')}
+  else if(act==='resume'){const x=books.find(k=>k.id===a.dataset.id);startJob(x,'translate')}
   else if(act==='translate')startJob(b,'translate');
   else if(act==='review')startJob(b,'review');
   else if(act==='trch')startJob(b,'translate',i);
@@ -1151,13 +1001,13 @@ document.addEventListener('click',async e=>{
   else if(act==='retryall')startJob(b,'retry');
   else if(act==='ch'){openCh.has(i)?openCh.delete(i):openCh.add(i);renderBook()}
   else if(act==='orig'){showBoth.delete(i);showOrig.has(i)?showOrig.delete(i):showOrig.add(i);renderBook()}
-  else if(act==='edit')openEdit(b);
+  else if(act==='edit'){$('#eTitle').value=b.title;$('#eAuthor').value=b.author||'';$('#eCover').value='';$('#ePrev').style.display='none';$('#eErr').style.display='none';$('#dEdit').showModal()}
   else if(act==='saveEdit')saveEdit();
   else if(act==='kindle'){updK();$('#dK').showModal()}
   else if(act==='doKindle'){
     a.disabled=true;a.textContent='Gerando…';
     try{const k={css:$('#kCss').checked,strip:$('#kStrip').checked,toc:$('#kToc').checked,pages:$('#kPages').checked,cpp:Math.max(500,+$('#kCpp').value||1800)};
-      download(await buildEpub(b,k),b.title+' (Kindle)');$('#dK').close();toast('Epub Kindle gerado')}
+      download(await buildEpub(b,k),b.title.replace(/[\s_]*\(?\bkindle\b\)?[\s_]*$/i,''));$('#dK').close();toast('Epub Kindle gerado')}
     catch(err){toast('Erro ao gerar: '+err.message)}
     a.disabled=false;a.textContent='Gerar epub';
   }
@@ -1173,7 +1023,7 @@ async function delBook(id){const x=books.find(k=>k.id===id);if(!x)return;if(job&
 function updK(){const b=cur(),cpp=Math.max(500,+$('#kCpp').value||1800);$('#kEst').textContent=Math.ceil(finalChars(b)/cpp);$('#kInfo').textContent=pct(b)?'Usa a tradução já feita; trechos pendentes ficam no original.':'Nenhuma tradução ainda: o epub sai com o texto original.'}
 $('#kCpp').oninput=updK;
 $('#q').oninput=e=>{q=e.target.value.trim().toLowerCase();renderHome()};
-$('#eCover').onchange=previewCover;
+$('#eCover').onchange=async e=>{const f=e.target.files[0],p=$('#ePrev');if(f){p.src=await fileURL(f);p.style.display='block'}};
 const importFiles=async(files,partial)=>{
   if(typeof JSZip==='undefined'){toast('Conecte à internet e recarregue: a biblioteca JSZip não carregou');return}
   for(const f of files){try{toast('Lendo '+f.name+'…');const b=await importEpub(f,(n,m)=>toast('Lendo '+f.name+': '+n+'/'+m),partial);await dbPut(b);renderAll();toast('Adicionado: '+b.title+(partial?' ('+pct(b)+'% já traduzido)':''))}catch(err){toast('Não consegui ler '+f.name+': '+(err&&err.message||err))}}
@@ -1188,13 +1038,13 @@ function b64ToBuf(s){
 async function putBook(b,buf){await kvSet('zip:'+b.id,buf);await dbPut(b);const i=books.findIndex(k=>k.id===b.id);if(i>=0)books[i]=b;else books.push(b)}
 async function exportBackup(){
   try{toast('Gerando backup…');const z=new JSZip();z.file('books.json',JSON.stringify(books));
-    for(const b of books){const data=await kvGet('zip:'+b.id);if(data)z.file('epubs/'+b.id+'.epub',data)}
+    for(const b of books)z.file('epubs/'+b.id+'.epub',await kvGet('zip:'+b.id));
     download2(await z.generateAsync({type:'blob',compression:'STORE'}),'lotus-backup.zip');toast('Backup gerado')}
   catch(err){toast('Erro ao gerar backup: '+(err&&err.message||err))}
 }
 function download2(blob,name){deliver(blob,name)}
 $('#bkIn').onchange=async e=>{
-  const fl=[...e.target.files];if(!fl.length)return;if(job){toast('Pause a tradução antes de importar um backup');return}let st='lendo o arquivo',n=0,skip=0;
+  const fl=[...e.target.files];if(!fl.length)return;let st='lendo o arquivo',n=0,skip=0;
   try{
     for(const f of fl){
       const h=new Uint8Array(await f.slice(0,2).arrayBuffer());
@@ -1224,15 +1074,31 @@ document.querySelectorAll('[data-k]').forEach(el=>{
 addEventListener('beforeunload',e=>{if(job){e.preventDefault();e.returnValue=''}});
 
 /* ---------- segundo plano ---------- */
-let bgRel=null;
+let bgRel=null,ac=null,osc=null;
+/* áudio em loop quase inaudível: o Chrome trata a aba como "tocando mídia" */
+const bgAudio=(()=>{const r=8000,n=r*10,v=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,r,true);v.setUint32(28,r*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.round(100*Math.sin(2*Math.PI*30*i/r)),true);
+  const a=new Audio(URL.createObjectURL(new Blob([v],{type:'audio/wav'})));a.loop=true;return a})();
+const playBg=()=>{if(job&&bgAudio.paused)bgAudio.play().catch(()=>{})};
+['click','touchend'].forEach(ev=>addEventListener(ev,playBg,{passive:true}));
+document.addEventListener('visibilitychange',playBg);
 function holdBg(mode,b){
+  bgAudio.play().catch(()=>{});
   try{localStorage.setItem('luna_run',JSON.stringify({id:b.id,mode}))}catch(e){}
   try{if(navigator.locks&&!bgRel)navigator.locks.request('luna-job',()=>new Promise(r=>{bgRel=r}))}catch(e){}
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();if(!osc){osc=ac.createOscillator();const g=ac.createGain();g.gain.value=0.0001;osc.connect(g).connect(ac.destination);osc.start()}}catch(e){}
+  try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:b.title,artist:'Lotus · traduzindo em segundo plano'});navigator.mediaSession.playbackState='playing';navigator.mediaSession.setActionHandler('pause',()=>{playBg()});navigator.mediaSession.setActionHandler('play',()=>{playBg()});navigator.mediaSession.setActionHandler('stop',()=>{if(job)job.stop=true})}}catch(e){}
   try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
 }
+wv.addEventListener('pause',()=>{if(job)wv.play().catch(()=>{})});
+setInterval(()=>{if(!job)return;try{if(ac&&ac.state!=='running')ac.resume()}catch(e){}if(wv.paused)wv.play().catch(()=>{})},3000);
 function releaseBg(b){
+  bgAudio.pause();
   try{localStorage.removeItem('luna_run')}catch(e){}
   if(bgRel){bgRel();bgRel=null}
+  try{osc&&osc.stop();osc=null}catch(e){}
+  try{if('mediaSession' in navigator)navigator.mediaSession.playbackState='none'}catch(e){}
   try{if(document.hidden&&'Notification' in window&&Notification.permission==='granted')new Notification('Lotus',{body:job&&job.stop?'Tradução pausada: '+b.title:b.lastError?'Parou: '+b.lastError:'Concluído: '+b.title})}catch(e){}
 }
 function autoResume(){try{const r=JSON.parse(localStorage.getItem('luna_run')||'null'),b=r&&books.find(x=>x.id===r.id);if(b&&S.apiKey.trim()&&!job){toast('Retomando: '+b.title);startJob(b,r.mode)}}catch(e){}}
@@ -1242,7 +1108,7 @@ $('#notifBtn').onclick=()=>{if(!('Notification' in window)){toast('Este navegado
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const showBoth=new Set(),saveS=()=>localStorage.setItem('luna',JSON.stringify(S));
 let animHome=true,pendingFile=null;
-function applyTheme(){document.documentElement.dataset.theme=S.theme;const m=$('meta[name=theme-color]');if(m)m.content=S.theme==='night'?'#1b1315':'#fbf5ef';const l=$('#themeLbl');if(l)l.textContent=S.theme==='night'?'Dia':'Noite'}
+function applyTheme(){document.documentElement.dataset.theme=S.theme;const m=$('meta[name=theme-color]');if(m)m.content=S.theme==='night'?'#1b1315':'#FAF7F5';const l=$('#themeLbl');if(l)l.textContent=S.theme==='night'?'Dia':'Noite'}
 function applyFs(){document.documentElement.style.setProperty('--fs',(+S.fs||17)+'px')}
 function growBars(){$$('#cStat .bar i,#cPlay .bar i').forEach(i=>{const w=i.style.width;i.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>i.style.width=w))})}
 function eta(b){if(!job||job.id!==b.id||job.mode!=='translate'||!job.t0)return'';const m=(Date.now()-job.t0)/6e4,d=dn(b)-job.d0;if(m<.4||d<3)return'';const left=(tot(b)-dn(b))/(d/m);return left<1?'quase pronto':'≈ '+(left>=90?(Math.round(left/6)/10)+' h':Math.ceil(left)+' min')+' restantes'}
@@ -1304,5 +1170,58 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventLis
 (async()=>{books=await dbAll();for(const b of books)if(normalizeChapters(b.chapters))await dbPut(b);books.sort((a,b)=>a.created-b.created);applyTheme();applyFs();$('#sort').value=S.sort||'add';renderAll();applyGifs();setWake(false);keepAwake();autoResume()})();
 
 </script>
-</body>
+<style>
+html:not([data-theme=night]) body{background:#FAF7F5}
+.shell{background:transparent;box-shadow:none}
+.btn,.btn.ghost{box-shadow:none;border-radius:10px}
+html[data-theme] .case{box-shadow:none;border-radius:18px}
+html[data-theme] .shelf{background:linear-gradient(#0000 0 190px,var(--line) 190px 192px,#25283d0d 192px 200px,#0000 200px) 0 0/100% var(--rh) repeat-y}
+.book,.bcover{border-radius:6px!important;box-shadow:0 6px 14px -8px #25283d80!important}
+.book::before,.book::after,.bcover::before{display:none!important}
+.book:hover,.bk:hover .book{transform:translateY(-4px)!important}
+.gen{background:#E0CED8!important;color:#25283D!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:10px;font-family:'DM Serif Display',serif}
+.slot:nth-child(3n+2) .gen{background:#8DA1B9!important}.slot:nth-child(3n) .gen{background:#F7E4ED!important}
+.gen::before,.gen::after{content:none!important}.gen span{background:none!important;color:inherit!important;text-shadow:none!important;border:0!important}
+.gen span::after{content:"❀";display:block;margin-top:8px}
+body.sepia .chb{background:#f4ecd8;color:#4a3b2a}
+.lx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.lx input,.lx select{flex:1;min-width:110px}.lx textarea{width:100%;min-height:80px}.lx p{width:100%;margin:0;color:var(--mut);font-size:13px}
+@media(max-width:760px){}
+</style><script>
+(()=>{
+let openP=false,openR=false;
+const rows=b=>(b.glossary||'').split('\n').map((l,i)=>{const m=l.match(/^\s*(.+?)\s*=\s*([^|]+?)\s*(?:\|\s*(.*))?$/);return m&&{i,o:m[1],n:m[2],g:(m[3]||'?').trim()}}).filter(Boolean);
+const suspects=b=>{const out=[];b.chapters.forEach((c,ci)=>{const f=new Set(failIdx(c));c.tgt.forEach((t,k)=>{const s=c.src[k]||'',zh=/[\u4e00-\u9fff]/.test(s),r=t.length/(s.length||1);
+  const why=f.has(k)?'falha, repetido ou sem tradução':badName(b,s,t)||(s.length>60&&(zh?r<1.3||r>7:r<.6||r>2)?'tamanho estranho':null);if(why)out.push({ci,k,why,s,t})})});return out};
+const base=renderBook;
+renderBook=function(){
+  base();const b=cur(),panel=document.querySelector('#s-book .panel');if(!b||!panel)return;
+  const gs=['masculino','feminino','animal macho','animal fêmea','lugar','grupo','?'],sus=openR?suspects(b):[];
+  panel.insertAdjacentHTML('beforeend',`<details data-d="p" ${openP?'open':''}><summary>Personagens</summary>${rows(b).map(r=>`<div class="lx"><p>${esc(r.o)}</p><input data-n="${r.i}" value="${esc(r.n)}" aria-label="Nome de ${esc(r.o)}"><select data-g="${r.i}">${[...new Set([r.g,...gs])].map(g=>`<option ${g===r.g?'selected':''}>${esc(g)}</option>`).join('')}</select></div>`).join('')||'<p class="meta">A lista aparece quando a tradução começar.</p>'}<button class="btn ghost sm" data-lx="imp">Importar nomes de outro livro</button></details>
+  <details data-d="r" ${openR?'open':''}><summary>Relatório de trechos suspeitos</summary>${openR?(sus.slice(0,40).map(x=>`<div class="lx"><p><b>Cap. ${x.ci+1}</b> · ${esc(x.why)}</p><p>${esc(x.s)}</p><textarea data-t="${x.ci}:${x.k}">${esc(x.t)}</textarea><button class="btn ghost sm" data-lx="redo" data-p="${x.ci}:${x.k}" ${job?'disabled':''}>Retraduzir</button></div>`).join('')||'<p class="meta">Nada suspeito pelas checagens automáticas.</p>')+(sus.length>40?`<p class="meta">Mostrando 40 de ${sus.length}.</p>`:''):''}</details>`);
+  panel.querySelectorAll('details[data-d]').forEach(d=>d.ontoggle=()=>{if(d.dataset.d==='p')openP=d.open;else if(openR!==d.open){openR=d.open;renderBook()}});
+};
+const setLine=(b,i,n,g)=>{const l=b.glossary.split('\n'),r=rows(b).find(r=>r.i===i);l[i]=r.o+' = '+(n??r.n)+' | '+(g??r.g);b.glossary=l.join('\n');return r};
+document.addEventListener('change',async e=>{
+  const d=e.target.dataset,b=cur();if(!b)return;
+  if((d.n||d.g||d.t)&&job){toast('Pause a tradução antes de editar');return renderBook()}
+  if(d.n){const v=e.target.value.trim(),r=rows(b).find(r=>r.i===+d.n);if(!v||v===r.n||!confirm(`Trocar "${r.n}" por "${v}" no livro inteiro?`))return renderBook();
+    const re=new RegExp('(?<!\\p{L})'+r.n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?!\\p{L})','gu');b.chapters.forEach(c=>c.tgt=c.tgt.map(t=>t.replace(re,()=>v)));setLine(b,+d.n,v)}
+  else if(d.g)setLine(b,+d.g,null,e.target.value);
+  else if(d.t){const [c,k]=d.t.split(':');b.chapters[c].tgt[k]=e.target.value}
+  else return;
+  await dbPut(b);toast('Salvo');
+});
+document.addEventListener('click',async e=>{
+  if(e.target.closest('[data-sepia]'))return void document.body.classList.toggle('sepia');
+  const a=e.target.closest('[data-lx]'),b=cur();if(!a||!b)return;
+  if(a.dataset.lx==='redo'){const [c,k]=a.dataset.p.split(':').map(Number),ch=b.chapters[c];ch.fails=[...new Set([...(ch.fails||[]),k])];await dbPut(b);startJob(b,'retry')}
+  else{const list=books.filter(x=>x.id!==b.id&&x.glossary);if(!list.length)return toast('Nenhum outro livro tem lista de nomes');
+    const n=+prompt('De qual livro?\n'+list.map((x,i)=>(i+1)+'. '+x.title).join('\n'));const src=list[n-1];if(!src)return;
+    const have=new Set(rows(b).map(r=>r.o));b.glossary=[b.glossary,...src.glossary.split('\n').filter(l=>l.includes('=')&&!have.has(l.split('=')[0].trim()))].filter(Boolean).join('\n');await dbPut(b);renderBook()}
+});
+const dash=renderDash;
+renderDash=function(){dash();document.querySelector('#cStat')?.insertAdjacentHTML('beforeend',`<p class="meta">Pedidos à API hoje: ${dayCount()}</p>`)};
+try{renderAll()}catch(e){}
+})();
+</script></body>
 </html>
