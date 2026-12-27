@@ -260,6 +260,7 @@ jobs:
             }
           }
           FIM
+          unzip -o ../lotus.zip -d .. && bash ../ajustes.sh
           gradle assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../Lotus.apk
       - name: Publicar para baixar
