@@ -24,7 +24,7 @@ jobs:
           set -e
           for z in lotus-github*.zip; do if [ -f "$z" ]; then unzip -oq "$z"; fi; done
           for f in index.html manifest.json css js assets icons; do test -e "$f" || { echo "Falta $f na raiz do repositorio"; exit 1; }; done
-          mkdir -p build-app/app/src/main/java/app/lotus/tradutor build-app/app/src/main/assets build-app/app/src/main/res/drawable-nodpi
+          mkdir -p build-app/app/src/main/java/app/lotus/tradutor build-app/app/src/main/assets build-app/app/src/main/res/drawable-nodpi build-app/app/src/main/res/values build-app/app/src/main/res/values-night
           cp -r index.html manifest.json css js assets icons build-app/app/src/main/assets/
           cp icons/icon-512.png build-app/app/src/main/res/drawable-nodpi/icone.png
           cd build-app
@@ -57,6 +57,25 @@ jobs:
           }
           dependencies { implementation "androidx.webkit:webkit:1.12.1" }
           FIM
+          # Cores do sistema iguais ao fundo do app (claro e escuro)
+          estilo() {
+          cat > "app/src/main/res/$1/styles.xml" <<FIM
+          <resources>
+            <style name="Lotus" parent="@android:style/Theme.Material.$2NoActionBar">
+              <item name="android:colorPrimary">$3</item>
+              <item name="android:colorPrimaryDark">$3</item>
+              <item name="android:statusBarColor">$3</item>
+              <item name="android:navigationBarColor">$3</item>
+              <item name="android:windowBackground">@android:color/$5</item>
+              <item name="android:windowLightStatusBar">$4</item>
+              <item name="android:windowLightNavigationBar">$4</item>
+              <item name="android:forceDarkAllowed">false</item>
+            </style>
+          </resources>
+          FIM
+          }
+          estilo values "Light." "#FFFFFF" true white
+          estilo values-night "" "#000000" false black
           cat > app/src/main/AndroidManifest.xml <<'FIM'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.INTERNET"/>
@@ -64,7 +83,7 @@ jobs:
             <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
             <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
             <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-            <application android:label="Lotus" android:icon="@drawable/icone" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+            <application android:label="Lotus" android:icon="@drawable/icone" android:theme="@style/Lotus">
               <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
                   android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density">
                 <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
@@ -109,11 +128,15 @@ jobs:
           package app.lotus.tradutor;
           import android.app.Activity;
           import android.content.*;
+          import android.content.res.Configuration;
           import android.net.Uri;
           import android.os.*;
           import android.provider.MediaStore;
           import android.util.Base64;
           import android.view.View;
+          import android.view.Window;
+          import android.view.WindowInsetsController;
+          import android.view.WindowManager;
           import android.webkit.*;
           import android.widget.Toast;
           import androidx.webkit.WebViewAssetLoader;
@@ -123,6 +146,7 @@ jobs:
             private WebView web;
             private ValueCallback<Uri[]> chooser;
             private OutputStream out;
+            private boolean escuro;
 
             private static final String HOOK = "(function(){\n"
                   + "if(window.__lotus)return;window.__lotus=1;\n"
@@ -130,6 +154,7 @@ jobs:
                   + "holdBg=function(){LotusNative.start();return h.apply(this,arguments)};\n"
                   + "releaseBg=function(){LotusNative.stop();return r.apply(this,arguments)};\n"
                   + "if(job)LotusNative.start();\n"
+                  + "barra();\n"
                   + "deliver=async function(blob,name){\n"
                   + "  var u=await new Promise(function(ok){var f=new FileReader();f.onload=function(){ok(String(f.result).split(',')[1]||'')};f.readAsDataURL(blob)});\n"
                   + "  LotusNative.saveBegin(name);\n"
@@ -138,13 +163,37 @@ jobs:
                   + "};\n"
                   + "})();\n";
 
+            /* pinta a barra de notificações e a de navegação com o fundo do app */
+            private void pintar() {
+              int cor = escuro ? 0xFF000000 : 0xFFFFFFFF;
+              Window w = getWindow();
+              w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS | WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
+              w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+              w.setStatusBarContrastEnforced(false);
+              w.setNavigationBarContrastEnforced(false);
+              w.setStatusBarColor(cor);
+              w.setNavigationBarColor(cor);
+              w.getDecorView().setBackgroundColor(cor);
+              if (Build.VERSION.SDK_INT >= 30) {
+                WindowInsetsController c = w.getInsetsController();
+                int m = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                if (c != null) c.setSystemBarsAppearance(escuro ? 0 : m, m);
+              } else {
+                w.getDecorView().setSystemUiVisibility(escuro ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+              }
+            }
+
+            @Override public void onWindowFocusChanged(boolean foco) { super.onWindowFocusChanged(foco); if (foco) pintar(); }
+
             @Override protected void onCreate(Bundle saved) {
               super.onCreate(saved);
+              escuro = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
               /* a página continua "visível" para o Android não colocá-la para dormir */
               web = new WebView(this) {
                 @Override protected void onWindowVisibilityChanged(int v) { super.onWindowVisibilityChanged(View.VISIBLE); }
               };
               setContentView(web);
+              pintar();
               web.getSettings().setJavaScriptEnabled(true);
               web.getSettings().setDomStorageEnabled(true);
               web.getSettings().setDatabaseEnabled(true);
@@ -199,6 +248,9 @@ jobs:
             private void say(final String text) { runOnUiThread(() -> Toast.makeText(this, text, Toast.LENGTH_LONG).show()); }
 
             class Ponte {
+              @JavascriptInterface public void bar(final boolean dark) {
+                runOnUiThread(() -> { escuro = dark; pintar(); });
+              }
               @JavascriptInterface public void start() {
                 try { startForegroundService(new Intent(MainActivity.this, Trabalho.class)); }
                 catch (Exception e) { say("Não consegui ativar o segundo plano"); }
