@@ -22,6 +22,7 @@ jobs:
       - name: Montar o APK
         run: |
           set -e
+          for z in lotus-github*.zip; do if [ -f "$z" ]; then unzip -oq "$z"; fi; done
           for f in index.html manifest.json css js assets icons; do test -e "$f" || { echo "Falta $f na raiz do repositorio"; exit 1; }; done
           mkdir -p build-app/app/src/main/java/app/lotus/tradutor build-app/app/src/main/assets build-app/app/src/main/res/drawable-nodpi
           cp -r index.html manifest.json css js assets icons build-app/app/src/main/assets/
