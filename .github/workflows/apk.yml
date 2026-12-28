@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -20,57 +22,18 @@ jobs:
       - name: Montar o APK
         run: |
           set -e
+          for f in index.html manifest.json css js assets icons; do test -e "$f" || { echo "Falta $f na raiz do repositorio"; exit 1; }; done
           mkdir -p build-app/app/src/main/java/app/lotus/tradutor build-app/app/src/main/assets build-app/app/src/main/res/drawable-nodpi
-          cp index.html build-app/app/src/main/assets/
-          if [ -f icon-512.png ]; then cp icon-512.png build-app/app/src/main/res/drawable-nodpi/icone.png; else cp icons/icon-512.png build-app/app/src/main/res/drawable-nodpi/icone.png; fi
+          cp -r index.html manifest.json css js assets icons build-app/app/src/main/assets/
+          cp icons/icon-512.png build-app/app/src/main/res/drawable-nodpi/icone.png
           cd build-app
-          base64 -d > k.p12 <<'FIM'
-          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
-          FIM
+          # A chave de assinatura e a mesma de antes: vem do historico deste arquivo
+          for c in $(git log --format=%H -- ':(top).github/workflows/apk.yml'); do
+            git show "$c:.github/workflows/apk.yml" | sed -n '/^ *MIIJ/,/^ *FIM/{/FIM/!p}' > key.b64
+            if [ -s key.b64 ]; then break; fi
+          done
+          test -s key.b64 || { echo "Nao achei a chave antiga no historico do apk.yml"; exit 1; }
+          tr -d ' \r' < key.b64 | base64 -d > k.p12
           cat > settings.gradle <<'FIM'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
@@ -260,7 +223,6 @@ jobs:
             }
           }
           FIM
-          unzip -o ../lotus.zip -d .. && bash ../ajustes.sh
           gradle assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../Lotus.apk
       - name: Publicar para baixar
