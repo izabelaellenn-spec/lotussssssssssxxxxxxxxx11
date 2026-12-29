@@ -80,6 +80,7 @@ jobs:
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.INTERNET"/>
             <uses-permission android:name="android.permission.WAKE_LOCK"/>
+            <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
             <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
             <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
             <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
@@ -207,6 +208,7 @@ jobs:
                   try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl())); } catch (Exception e) { }
                   return true;
                 }
+                @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { recreate(); return true; }
                 @Override public void onPageFinished(WebView v, String url) { v.evaluateJavascript(HOOK, null); }
               });
               web.setWebChromeClient(new WebChromeClient() {
@@ -245,6 +247,15 @@ jobs:
               super.onDestroy();
             }
 
+            /* pede, uma única vez, para o Android não restringir o app */
+            private void pedirBateria() {
+              SharedPreferences p = getSharedPreferences("lotus", MODE_PRIVATE);
+              if (p.getBoolean("bateria", false) || getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName())) return;
+              p.edit().putBoolean("bateria", true).apply();
+              try { startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName()))); }
+              catch (Exception e) { }
+            }
+
             private void say(final String text) { runOnUiThread(() -> Toast.makeText(this, text, Toast.LENGTH_LONG).show()); }
 
             class Ponte {
@@ -252,6 +263,7 @@ jobs:
                 runOnUiThread(() -> { escuro = dark; pintar(); });
               }
               @JavascriptInterface public void start() {
+                runOnUiThread(() -> pedirBateria());
                 try { startForegroundService(new Intent(MainActivity.this, Trabalho.class)); }
                 catch (Exception e) { say("Não consegui ativar o segundo plano"); }
               }
